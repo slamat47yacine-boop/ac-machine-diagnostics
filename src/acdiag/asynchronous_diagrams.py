@@ -1,3 +1,4 @@
+# Copyright (c) 2026 slamat47yacine-boop | AC Machine Diagnostics
 """Induction machine circle construction and experiment-driven characteristics."""
 from tkinter import ttk
 import numpy as np

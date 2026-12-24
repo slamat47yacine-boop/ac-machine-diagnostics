@@ -1,3 +1,4 @@
+# Copyright (c) 2026 slamat47yacine-boop | AC Machine Diagnostics
 """Machine learning workspace, training and evaluation of the experimental startup recordings."""
 import tkinter as tk
 from tkinter import ttk,messagebox,simpledialog

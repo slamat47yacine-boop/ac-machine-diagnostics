@@ -1,3 +1,4 @@
+# Copyright (c) 2026 slamat47yacine-boop | AC Machine Diagnostics
 """Active-candidate equation comparisons; no database rows are model inputs."""
 import math
 import numpy as np

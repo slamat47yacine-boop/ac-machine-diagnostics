@@ -1,3 +1,4 @@
+# Copyright (c) 2026 slamat47yacine-boop | AC Machine Diagnostics
 """Synchronous machine experiments, construction-specific phasors and transfer of the main case."""
 from tkinter import ttk
 from pathlib import Path

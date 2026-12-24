@@ -1,3 +1,4 @@
+# Copyright (c) 2026 slamat47yacine-boop | AC Machine Diagnostics
 import tkinter as tk
 from tkinter import ttk,messagebox,filedialog
 import json,datetime,shutil,subprocess,unicodedata

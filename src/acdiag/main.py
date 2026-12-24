@@ -1,3 +1,4 @@
+# Copyright (c) 2026 slamat47yacine-boop | AC Machine Diagnostics
 """Application shell, main electrical case, nameplate, measurements, experiments and live diagnosis."""
 import tkinter as tk
 from tkinter import ttk,filedialog,messagebox,simpledialog

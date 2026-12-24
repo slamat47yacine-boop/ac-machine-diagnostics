@@ -1,3 +1,4 @@
+# Copyright (c) 2026 slamat47yacine-boop | AC Machine Diagnostics
 """Synchronous database and source-aware generator recording analysis."""
 from tkinter import simpledialog
 import pandas as pd

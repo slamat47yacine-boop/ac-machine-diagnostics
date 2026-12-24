@@ -1,3 +1,4 @@
+# Copyright (c) 2026 slamat47yacine-boop | AC Machine Diagnostics
 """Consistent palette, input widgets and plots for all seven pages."""
 import tkinter as tk
 from tkinter import ttk, filedialog, messagebox

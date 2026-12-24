@@ -1,3 +1,4 @@
+# Copyright (c) 2026 slamat47yacine-boop | AC Machine Diagnostics
 """Transparent multi-evidence fault localization and gap-filling advisor.
 
 Fuses physical screening findings, equivalent-circuit/test estimates, Excel/DB

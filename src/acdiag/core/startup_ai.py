@@ -1,3 +1,4 @@
+# Copyright (c) 2026 slamat47yacine-boop | AC Machine Diagnostics
 """Small experimental classifier. One recording = one sample.
 Class/motor confounding prevents independent-machine validation."""
 import numpy as np

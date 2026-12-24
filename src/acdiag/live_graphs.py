@@ -1,3 +1,4 @@
+# Copyright (c) 2026 slamat47yacine-boop | AC Machine Diagnostics
 """Dedicated Live Graphs page: measured/reconstructed time replay and X/Y curves."""
 import math,json
 import tkinter as tk

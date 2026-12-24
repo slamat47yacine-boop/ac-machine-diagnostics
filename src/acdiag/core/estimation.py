@@ -1,3 +1,4 @@
+# Copyright (c) 2026 slamat47yacine-boop | AC Machine Diagnostics
 """Shared, auditable electrical case model. Never overwrites entered data."""
 from __future__ import annotations
 import math

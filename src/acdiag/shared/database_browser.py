@@ -1,3 +1,4 @@
+# Copyright (c) 2026 slamat47yacine-boop | AC Machine Diagnostics
 """Common import, export, search and raw-record UI used by both databases."""
 import tkinter as tk
 from tkinter import ttk,filedialog,simpledialog

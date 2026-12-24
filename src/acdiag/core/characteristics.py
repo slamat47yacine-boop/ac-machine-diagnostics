@@ -1,3 +1,4 @@
+# Copyright (c) 2026 slamat47yacine-boop | AC Machine Diagnostics
 """Balanced steady-state characteristics; passive electrical sign convention."""
 import math
 import numpy as np

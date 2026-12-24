@@ -1,3 +1,4 @@
+# Copyright (c) 2026 slamat47yacine-boop | AC Machine Diagnostics
 """Electrical case engine interface and the estimation/animated field workspace."""
 import tkinter as tk
 from tkinter import ttk

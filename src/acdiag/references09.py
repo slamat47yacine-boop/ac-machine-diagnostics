@@ -1,3 +1,4 @@
+# Copyright (c) 2026 slamat47yacine-boop | AC Machine Diagnostics
 """Automatic local reference library. Measurements never flow from reference rows into Main."""
 import os,math,statistics,json
 from pathlib import Path

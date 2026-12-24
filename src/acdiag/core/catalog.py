@@ -1,3 +1,4 @@
+# Copyright (c) 2026 slamat47yacine-boop | AC Machine Diagnostics
 """Persistent unified database and immutable original recordings."""
 import json,sqlite3,hashlib,re
 from pathlib import Path

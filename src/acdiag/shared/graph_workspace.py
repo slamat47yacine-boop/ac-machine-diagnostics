@@ -1,3 +1,4 @@
+# Copyright (c) 2026 slamat47yacine-boop | AC Machine Diagnostics
 """Common case overview, automatic case transfer and configurable X/Y characteristic laboratory."""
 import tkinter as tk
 from tkinter import ttk,filedialog,simpledialog

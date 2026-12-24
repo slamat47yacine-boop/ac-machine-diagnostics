@@ -1,3 +1,4 @@
+# Copyright (c) 2026 slamat47yacine-boop | AC Machine Diagnostics
 """Asynchronous database and experimental motor startup integration."""
 from .core.catalog import DATA
 from .core.startup_ai import load_raw

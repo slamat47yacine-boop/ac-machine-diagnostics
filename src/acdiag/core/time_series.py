@@ -1,3 +1,4 @@
+# Copyright (c) 2026 slamat47yacine-boop | AC Machine Diagnostics
 """Time-domain plots and model waveforms, independent of the desktop GUI."""
 from __future__ import annotations
 import math

@@ -1,3 +1,4 @@
+# Copyright (c) 2026 slamat47yacine-boop | AC Machine Diagnostics
 """Diagnosis-first electrical calculations. All RMS values are phase quantities
 unless explicitly identified as line quantities. Passive sign: P>0 into machine."""
 from __future__ import annotations

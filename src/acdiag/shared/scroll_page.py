@@ -1,3 +1,4 @@
+# Copyright (c) 2026 slamat47yacine-boop | AC Machine Diagnostics
 """Scroll both axes without clipping Matplotlib or lower controls."""
 import tkinter as tk
 from tkinter import ttk

@@ -1,3 +1,4 @@
+# Copyright (c) 2026 slamat47yacine-boop | AC Machine Diagnostics
 """Boughrara, AC Electrical Machines, synchronous diagrams section 6,
 and asynchronous circle chapter. Per-phase RMS, outward generator current."""
 import numpy as np
