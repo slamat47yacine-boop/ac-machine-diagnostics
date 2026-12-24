@@ -1,5 +1,0 @@
-# v0.6 verification
-Run with the project Python after dependencies:
-    PYTHONPATH=src python -m unittest discover -s tests -p 'test_v0*.py' -v
-
-34 tests passed using Linux Python 3.12.16. Original 14 v0.4 tests, 13 v0.5 estimation tests, 1 expanded headless workflow, 1 architecture check, 5 time-series tests. The workflow exercised live diagnosis input changes, clearing invalid input, model transfer, induction circle, Kapp, selectable torque/speed curve, reconstructed time wave, play/pause cursor and field animation. The architecture test checks each of the eight source modules owns the correct page builder. Additional tests check arbitrary numeric time channels, rejection of duplicate time, recorded instantaneous power, reconstruction and withheld unknown relative angle, calculated RMS channels, generator signs and missing samples. Matplotlib Agg renders plots in the headless test; native Tk display and Windows 3.14 remain unverified. All bundled workbook, raw recording and model bytes are unchanged from v0.5. See docs/startup_metrics.json for exploratory model performance.

@@ -1,4 +1,0 @@
-# v0.6
-Requested source modules and menu order implemented; prior v0.5 dynamic diagnosis, estimation, experiments, diagram methods, database and AI retained. Shared numerical core and database; dedicated Live Graphs with time-series import, equation-based fundamental reconstruction, replay, raw startup traces, derived balanced RMS series and X/Y lab transfer. Eight modules because AI is retained separately from the seven user-ordered modules.
-
-All 34 automated tests passed on Python 3.12.16 Linux. The GUI callback integration test uses actual Matplotlib figures with mocked Tk widgets; native Windows/Python 3.14 and full display test remain unverified. Databases and fitted model preserved byte-for-byte from v0.5. See FEATURES.md for scope. Data or parameters that cannot be identified are never invented. Live replay is not sensor-streaming.
