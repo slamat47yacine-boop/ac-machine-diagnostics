@@ -1,0 +1,138 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{graphicx,longtable}
+\usepackage[margin=21mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\sloppy
+\begin{document}
+{\LARGE\bfseries AC machine study}\par
+SIM\_SM\_SALIENT\_15kVA \quad Synchronous / Generator \quad 2026-12-24
+\section*{Diagnostic evidence}
+No screened deviation above limit\par Mean/representative V: 400 V; Mean/representative I: 18 A; P: -10226 W; Q: -7137.81 var; PF: 0.82 ; Slip: 0 \par Screening limit: 5\%. Measured channels: 6/6.\par \par FAULT LOCALIZATION (heuristic evidence fusion, coverage 88\%)\par No abnormal location indicated (not proof of absence of incipient faults)\par Next test to fill gap: Log at least 5 verified healthy readings in AC\_Records.xlsx for z-score baselines.\par \par \par \par Heuristic multi-evidence support score (0-100), NOT a calibrated probability. Fuses physical rules, test estimates, Excel/DB similarity, and optional exploratory startup ML. Use recommended next tests to close evidence gaps and confirm the physical fault location.\par 
+\section*{Model and limits}
+Blue = rated-supply equation reference; orange dashed = active-candidate equation model. Both use candidate circuit, not database or measured healthy curves.
+For balanced sinusoidal conditions, $S=\sqrt{3}V_L I_L$, $|Q|=\sqrt{S^2-P^2}$, $R_t=P/(3I_{ph}^2)$ and $X_t=Q/(3I_{ph}^2)$. Terminal impedance includes the load effect. Positive power enters the machine. With $p$ pole pairs, $n_s=60f/p$.
+\section*{Candidate inputs}\small\begin{longtable}{p{.33\linewidth}p{.59\linewidth}}
+machine\_id & SIM\_SM\_SALIENT\_15kVA\\
+family & Synchronous\\
+mode & Generator\\
+flux & Radial\\
+connection & Y\\
+rotor & Salient pole\\
+network & Isolated\\
+saturation & Unsaturated\\
+frequency & 50\\
+pole\_pairs & 3\\
+rated\_voltage & 400\\
+rated\_current & 21.65\\
+rated\_power\_kind & Unspecified\\
+rated\_apparent\_VA & 15000\\
+rated\_pf & 0.80\\
+rated\_pf\_type & Capacitive\\
+rated\_field\_A & 2.6\\
+rated\_speed & 1000\\
+origin & Illustrative example\\
+source & Synthetic simulation (salient-pole Kapp model + illustrative OCC/SCC)\\
+conditions & Simulated 400 V, 18 A, lagging PF 0.82 outward (passive Q\ensuremath{<}0), 1000 rpm\\
+threshold & 5\\
+reactive\_direction & Capacitive\\
+va & 400\\
+vb & 400\\
+vc & 400\\
+ia & 18.0\\
+ib & 18.0\\
+ic & 18.0\\
+pf & 0.82\\
+speed\_rpm & 1000\\
+field\_A & 2.3\\
+use\_rated\_V & No\\
+use\_rated\_PF & No\\
+parameter\_unit & Ohm\\
+model\_role & Entered case model\\
+rs & 0.52\\
+xd & 9.8\\
+xq & 6.1\\
+emf & 364.596\\
+test\_frequency & 50\\
+test\_circuit\_model & Circle only\\
+test\_excitation & 1.5\\
+balanced & True\\
+phase\_system & Three-phase\\
+sequence & Direct\\
+\end{longtable}\section*{Results and derivations}
+\begin{longtable}{p{.28\linewidth}p{.19\linewidth}p{.42\linewidth}}Quantity & Value & Origin and basis \\ \hline \endhead
+Representative line voltage & 400 V & Calculated from readings / Mean of 3 entered RMS channel(s); all channels measured\\
+Representative line current & 18 A & Calculated from readings / Mean of 3 entered RMS channel(s); all channels measured\\
+Winding phase voltage & 230.94 V & Estimated / Line to winding phase voltage\\
+Winding phase current & 18 A & Estimated / Line to winding phase current\\
+Active power P & -10226 W & Estimated / S  x  PF, passive sign from mode\\
+Reactive power Q (signed) & -7137.81 var & Estimated / |Q| with selected passive reactive direction\\
+Reactive power magnitude |Q| & 7137.81 var & Estimated / S sqrt (1-PF\textasciicircum{}2)\\
+Apparent power S & 12470.8 VA & Estimated / 3 Vphase Iphase\\
+Power factor magnitude & 0.82  & Illustrative / User-entered case value\\
+Passive current lag angle & -145.085 deg & Estimated / atan2(Q,P), passive current lag\\
+Terminal impedance |Z| & 12.83 ohm & Estimated / Vphase/Iphase; terminal operating impedance\\
+Terminal equivalent R & -10.5206 ohm & Estimated / Signed |Z| PF (not winding Rs)\\
+Terminal equivalent X & -7.34343 ohm & Estimated / Signed |Z| sqrt (1-PF\textasciicircum{}2)\\
+Stator winding resistance Rs & 0.52 ohm & Entered parameter / Entered independent parameter (not inferred from terminal impedance)\\
+Stator / synchronous reactance Xs & 9.77112 ohm & Test-derived / Matched-excitation OCC/SCC, phase RMS, sqrt ((Eoc/Isc)\textasciicircum{}2-Rs\textasciicircum{}2)\\
+Direct-axis reactance Xd & 9.8 ohm & Entered parameter / Entered independent parameter (not inferred from terminal impedance)\\
+Quadrature-axis reactance Xq & 6.1 ohm & Entered parameter / Entered independent parameter (not inferred from terminal impedance)\\
+Internal phase EMF & 364.596 V & Entered parameter / Entered independent parameter (not inferred from terminal impedance)\\
+Actual / estimated rotor speed & 1000 rpm & Illustrative / User-entered case value\\
+Actual / estimated slip & 0  & Calculated / (ns - n)/ns\\
+Synchronous speed & 1000 rpm & Calculated / 60 f / pole pairs\\
+Model rotor angle (motor positive) & -15.6898 deg & Model estimated / -arg(E), Kapp model\\
+Stator copper loss & 505.44 W & Estimated / 3 Rs Iphase\textasciicircum{}2\\
+Converted electromagnetic power & -10731.5 W & Model estimated / Terminal P minus stator copper losses; core losses neglected\\
+Electromagnetic torque & -102.478 N m & Model estimated / Converted power / synchronous angular speed\\
+Field current & 2.3 A & Illustrative / User-entered case value\\
+Rated apparent power & 15000 VA & Rated / Nameplate value\\
+Rated electrical active power magnitude & 12000 W & Estimated rated / Rated S  x  rated PF\\
+Rated reactive power (signed) & -9000 var & Estimated rated / Rated S and P, passive reactive direction\\
+Rated line current & 21.65 A & Rated / Nameplate value\\
+Rated line voltage & 400 V & Rated / Nameplate value\\
+Rated PF magnitude & 0.8  & Rated / Nameplate value\\
+Winding impedance base & 10.6667 ohm & Estimated rated / 3 Vphase,rated\textasciicircum{}2 / Srated (winding base)\\
+Voltage magnitude imbalance & 0 \% & Calculated / 100 max |V - mean(V)| / mean(V)\\
+Current magnitude imbalance & 0 \% & Calculated / 100 max |I - mean(I)| / mean(I)\\
+Mean line voltage deviation & 0 \% & Calculated / 100 (mean V - nameplate V)/nameplate V\\
+Mean line current deviation & -16.8591 \% & Calculated / 100 (mean I - nameplate I)/nameplate I\\
+\end{longtable}\normalsize
+\section*{Fault localization and diagnostic gaps}
+No abnormal location indicated (not proof of absence of incipient faults) (evidence coverage 88\%)
+\begin{longtable}{p{.48\linewidth}p{.18\linewidth}p{.26\linewidth}}Candidate location & Subsystem & Evidence score \\ \hline \endhead
+No fault indicated (within screening limits) & Overall & 70/100\\
+Field excitation / AVR / rotor field winding issue & Excitation / Rotor & 44/100\\
+Measurement / sensor / sign / entry error & Instrumentation & 0/100\\
+Synchronism / prime mover / stability-margin issue & Prime Mover / Shaft & 0/100\\
+Upstream supply voltage asymmetry / level deviation & Power Supply & 0/100\\
+Stator winding asymmetry / inter-turn fault & Stator Winding & 0/100\\
+Open phase / high-resistance terminal connection & Terminals / Connection & 0/100\\
+\end{longtable}
+\textbf{Recommended next tests:}\par 
+1. Log at least 5 verified healthy readings in AC\_Records.xlsx for z-score baselines.\par 
+2. Compare measured If against OCC/SCC/ZPF (Potier or Blondel) at the same load and PF.\par 
+Heuristic multi-evidence support score (0-100), NOT a calibrated probability. Fuses physical rules, test estimates, Excel/DB similarity, and optional exploratory startup ML. Use recommended next tests to close evidence gaps and confirm the physical fault location.
+\clearpage\section*{Operating point}
+SIM\_SM\_SALIENT\_15kVA
+\par\includegraphics[width=\linewidth,height=.78\textheight,keepaspectratio]{plot0.png}
+\clearpage\section*{Selected characteristics}
+SIM\_SM\_SALIENT\_15kVA
+\par\includegraphics[width=\linewidth,height=.78\textheight,keepaspectratio]{plot1.png}
+\clearpage\section*{Electrical diagram}
+SIM\_SM\_SALIENT\_15kVA
+\par\includegraphics[width=\linewidth,height=.78\textheight,keepaspectratio]{plot2.png}
+\clearpage\section*{Time series / v\_a\_V / reconstructed}
+SIM\_SM\_SALIENT\_15kVA
+\par\includegraphics[width=\linewidth,height=.78\textheight,keepaspectratio]{plot3.png}
+\clearpage\section*{Normalized MMF / schematic field}
+SIM\_SM\_SALIENT\_15kVA
+\par\includegraphics[width=\linewidth,height=.78\textheight,keepaspectratio]{plot4.png}
+\clearpage\section*{Experimental curves}
+SIM\_SM\_SALIENT\_15kVA
+\par\includegraphics[width=\linewidth,height=.78\textheight,keepaspectratio]{plot5.png}
+\clearpage\section*{Fault localization evidence}
+SIM\_SM\_SALIENT\_15kVA
+\par\includegraphics[width=\linewidth,height=.78\textheight,keepaspectratio]{plot6.png}
+\end{document}

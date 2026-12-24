@@ -1,0 +1,11 @@
+.venv314/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.acdiag_patch_backups/
+last08.json
+*.egg-info/
+dist/
+build/
+.DS_Store

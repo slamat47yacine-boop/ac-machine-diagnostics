@@ -1,0 +1,116 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{graphicx,longtable}
+\usepackage[margin=21mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\sloppy
+\begin{document}
+{\LARGE\bfseries AC machine study}\par
+SIM\_IM\_FAULT\_11kW \quad Asynchronous / Motor \quad 2026-12-24
+\section*{Diagnostic evidence}
+5 electrical warning(s)\par Mean/representative V: 399.333 V; Mean/representative I: 17.7333 A; Slip: 0.0586667 \par Screening limit: 5\%. Measured channels: 6/6.\par Balanced power/impedance equations are disabled until balance is confirmed or compatible waveforms are used.\par \par FAULT LOCALIZATION (heuristic evidence fusion, coverage 75\%)\par Leading location: Open phase / blown fuse / loose connection (Phase A) (Terminals / Connection)\par Next test to fill gap: Check fuse, contactor pole, terminal lug, and phase A continuity (DC resistance).\par \par ABNORMAL  Current magnitude imbalance\par 95.49\% (largest deviation: phase A).\par Possible supply, winding or connection asymmetry; inter-turn fault not uniquely identified.\par \par ABNORMAL  Near-zero current in one phase\par Minimum phase current \ensuremath{<}= 5\% of maximum.\par Possible open phase, sensor issue or connection issue; not confirmed.\par \par ABNORMAL  Current above nameplate\par Peak phase RMS 26.5 A vs rated 20.5 A.\par Load, voltage and duty may explain this; fault severity not determined.\par \par ABNORMAL  Current above rated: B\par 26.5 A versus rated 20.5 A (+29.3\%).\par Load, supply and machine condition can contribute. Not a fault severity estimate.\par \par ABNORMAL  Current above rated: C\par 25.9 A versus rated 20.5 A (+26.3\%).\par Load, supply and machine condition can contribute. Not a fault severity estimate.\par \par INFO  Closest current shape: Phase A open\par Published fault | RMS distance 0.03476 | Practical Test on the Operation of the Three-Phase Induction Motor under Single-Phasing Fault (2024), Applied Sciences 14(11), 4690, Tables 1-3, DOI 10.3390/app14114690\par Phase currents divided by their mean. Similarity alone cannot establish health or fault. Published examples may match themselves.\par \par INFO  Database reference: Stator inter-turn short circuit (ITSC)\par Qualitative symptom overlap; Joksimovic \& Penman 2000; Benbouzid 2000\par Source verification: N. Not a fault classification; no thresholds or model parameters imported.\par \par INFO  Database reference: Supply voltage unbalance\par Qualitative symptom overlap; NEMA MG-1; Benbouzid 2000\par Source verification: N. Not a fault classification; no thresholds or model parameters imported.\par \par Heuristic multi-evidence support score (0-100), NOT a calibrated probability. Fuses physical rules, test estimates, Excel/DB similarity, and optional exploratory startup ML. Use recommended next tests to close evidence gaps and confirm the physical fault location.\par 
+\section*{Model and limits}
+Candidate balanced curve withheld: compatible operating voltage/balance required. Blue = rated-supply equation reference; orange dashed = active-candidate equation model. Both use candidate circuit, not database or measured healthy curves.
+For balanced sinusoidal conditions, $S=\sqrt{3}V_L I_L$, $|Q|=\sqrt{S^2-P^2}$, $R_t=P/(3I_{ph}^2)$ and $X_t=Q/(3I_{ph}^2)$. Terminal impedance includes the load effect. Positive power enters the machine. With $p$ pole pairs, $n_s=60f/p$.
+\section*{Candidate inputs}\small\begin{longtable}{p{.33\linewidth}p{.59\linewidth}}
+machine\_id & SIM\_IM\_FAULT\_11kW\\
+family & Asynchronous\\
+mode & Motor\\
+flux & Radial\\
+connection & Y\\
+rotor & Squirrel cage\\
+network & Infinite grid\\
+saturation & Unknown\\
+frequency & 50\\
+pole\_pairs & 2\\
+rated\_voltage & 400\\
+rated\_current & 20.5\\
+rated\_power\_W & 11000\\
+rated\_power\_kind & Shaft output (motor)\\
+rated\_pf & 0.85\\
+rated\_pf\_type & Inductive\\
+rated\_speed & 1460\\
+origin & Illustrative example\\
+source & Synthetic simulation (severe phase-A asymmetry / near-open fault)\\
+conditions & Simulated fault: Ia=0.8 A (near-open), Ib=26.5 A, Ic=25.9 A vs In=20.5 A\\
+threshold & 5\\
+reactive\_direction & Inductive\\
+va & 398\\
+vb & 401\\
+vc & 399\\
+ia & 0.8\\
+ib & 26.5\\
+ic & 25.9\\
+speed\_rpm & 1412\\
+use\_rated\_V & No\\
+use\_rated\_PF & No\\
+parameter\_unit & Ohm\\
+model\_role & Entered case model\\
+rs & 0.45\\
+xs & 1.10\\
+rr & 0.52\\
+xr & 1.10\\
+rm & 240\\
+xm & 26\\
+test\_circuit\_model & Circle only\\
+balanced & False\\
+phase\_system & Three-phase\\
+sequence & Unbalanced\\
+\end{longtable}\section*{Results and derivations}
+\begin{longtable}{p{.28\linewidth}p{.19\linewidth}p{.42\linewidth}}Quantity & Value & Origin and basis \\ \hline \endhead
+Representative line voltage & 399.333 V & Calculated from readings / Mean of 3 entered RMS channel(s); all channels measured\\
+Representative line current & 17.7333 A & Calculated from readings / Mean of 3 entered RMS channel(s); all channels measured\\
+Stator winding resistance Rs & 0.45 ohm & Entered parameter / Entered independent parameter (not inferred from terminal impedance)\\
+Stator / synchronous reactance Xs & 1.1 ohm & Entered parameter / Entered independent parameter (not inferred from terminal impedance)\\
+Referred rotor resistance Rr' & 0.52 ohm & Entered parameter / Entered independent parameter (not inferred from terminal impedance)\\
+Referred rotor reactance Xr' & 1.1 ohm & Entered parameter / Entered independent parameter (not inferred from terminal impedance)\\
+Core-loss branch Rm & 240 ohm & Entered parameter / Entered independent parameter (not inferred from terminal impedance)\\
+Magnetizing branch Xm & 26 ohm & Entered parameter / Entered independent parameter (not inferred from terminal impedance)\\
+Actual / estimated rotor speed & 1412 rpm & Illustrative / User-entered case value\\
+Actual / estimated slip & 0.0586667  & Calculated / (ns - n)/ns\\
+Synchronous speed & 1500 rpm & Calculated / 60 f / pole pairs\\
+Stator copper loss & 618.165 W & Estimated / Rs(Ia\textasciicircum{}2+Ib\textasciicircum{}2+Ic\textasciicircum{}2)\\
+Rated apparent power & 14202.8 VA & Estimated rated / sqrt 3 rated Vline  x  rated Iline\\
+Rated electrical active power magnitude & 12072.4 W & Estimated rated / Rated S  x  rated PF\\
+Rated reactive power (signed) & 7481.8 var & Estimated rated / Rated S and P, passive reactive direction\\
+Rated line current & 20.5 A & Rated / Nameplate value\\
+Rated line voltage & 400 V & Rated / Nameplate value\\
+Rated PF magnitude & 0.85  & Rated / Nameplate value\\
+Winding impedance base & 11.2654 ohm & Estimated rated / 3 Vphase,rated\textasciicircum{}2 / Srated (winding base)\\
+Voltage magnitude imbalance & 0.417362 \% & Calculated / 100 max |V - mean(V)| / mean(V)\\
+Current magnitude imbalance & 95.4887 \% & Calculated / 100 max |I - mean(I)| / mean(I)\\
+Mean line voltage deviation & -0.166667 \% & Calculated / 100 (mean V - nameplate V)/nameplate V\\
+Mean line current deviation & -13.4959 \% & Calculated / 100 (mean I - nameplate I)/nameplate I\\
+Nameplate slip & 0.0266667  & Calculated / (ns - rated speed)/ns; not actual slip\\
+\end{longtable}\normalsize
+\section*{Fault localization and diagnostic gaps}
+Leading location: Open phase / blown fuse / loose connection (Phase A) (Terminals / Connection) (evidence coverage 75\%)
+\begin{longtable}{p{.48\linewidth}p{.18\linewidth}p{.26\linewidth}}Candidate location & Subsystem & Evidence score \\ \hline \endhead
+Open phase / blown fuse / loose connection (Phase A) & Terminals / Connection & 93/100\\
+Rotor cage / broken bar / end-ring fault & Rotor & 36/100\\
+Mechanical overload / driven-load or bearing drag & Mechanical / Load & 19/100\\
+Measurement / sensor / sign / entry error & Instrumentation & 12/100\\
+Core loss / air-gap / magnetizing branch issue & Magnetic Circuit & 0/100\\
+Stator winding asymmetry / inter-turn fault & Stator Winding & 0/100\\
+Upstream supply voltage asymmetry / level deviation & Power Supply & 0/100\\
+No fault indicated (within screening limits) & Overall & 0/100\\
+\end{longtable}
+\textbf{Recommended next tests:}\par 
+1. Check fuse, contactor pole, terminal lug, and phase A continuity (DC resistance).\par 
+2. Measure phase-to-phase DC resistances (AB, BC, CA) to distinguish open winding vs supply/fuse.\par 
+3. Acquire steady-state high-resolution current for MCSA sidebands f(1 +/- 2s) or a compatible startup trace.\par 
+4. Check driven load / shaft torque / bearing drag (decoupled no-load run).\par 
+Heuristic multi-evidence support score (0-100), NOT a calibrated probability. Fuses physical rules, test estimates, Excel/DB similarity, and optional exploratory startup ML. Use recommended next tests to close evidence gaps and confirm the physical fault location.
+\clearpage\section*{Operating point}
+SIM\_IM\_FAULT\_11kW
+\par\includegraphics[width=\linewidth,height=.78\textheight,keepaspectratio]{plot0.png}
+\clearpage\section*{Selected characteristics}
+SIM\_IM\_FAULT\_11kW
+\par\includegraphics[width=\linewidth,height=.78\textheight,keepaspectratio]{plot1.png}
+\clearpage\section*{Normalized MMF / schematic field}
+SIM\_IM\_FAULT\_11kW
+\par\includegraphics[width=\linewidth,height=.78\textheight,keepaspectratio]{plot3.png}
+\clearpage\section*{Fault localization evidence}
+SIM\_IM\_FAULT\_11kW
+\par\includegraphics[width=\linewidth,height=.78\textheight,keepaspectratio]{plot4.png}
+\end{document}

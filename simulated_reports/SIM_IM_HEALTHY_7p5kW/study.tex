@@ -1,0 +1,155 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{graphicx,longtable}
+\usepackage[margin=21mm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\sloppy
+\begin{document}
+{\LARGE\bfseries AC machine study}\par
+SIM\_IM\_HEALTHY\_7p5kW \quad Asynchronous / Motor \quad 2026-12-24
+\section*{Diagnostic evidence}
+No screened deviation above limit\par Mean/representative V: 400 V; Mean/representative I: 13.4932 A; P: 7732.3 W; Q: 5253.9 var; PF: 0.827129 ; Slip: 0.032 \par Screening limit: 5\%. Measured channels: 6/6.\par \par FAULT LOCALIZATION (heuristic evidence fusion, coverage 88\%)\par No abnormal location indicated (not proof of absence of incipient faults)\par Next test to fill gap: Log at least 5 verified healthy readings in AC\_Records.xlsx for z-score baselines.\par \par INFO  Closest current shape: Healthy\par Published healthy | RMS distance 1.11e-16 | Practical Test on the Operation of the Three-Phase Induction Motor under Single-Phasing Fault (2024), Applied Sciences 14(11), 4690, Tables 1-3, DOI 10.3390/app14114690\par Phase currents divided by their mean. Similarity alone cannot establish health or fault. Published examples may match themselves.\par \par Heuristic multi-evidence support score (0-100), NOT a calibrated probability. Fuses physical rules, test estimates, Excel/DB similarity, and optional exploratory startup ML. Use recommended next tests to close evidence gaps and confirm the physical fault location.\par 
+\section*{Model and limits}
+Blue = rated-supply equation reference; orange dashed = active-candidate equation model. Both use candidate circuit, not database or measured healthy curves.
+For balanced sinusoidal conditions, $S=\sqrt{3}V_L I_L$, $|Q|=\sqrt{S^2-P^2}$, $R_t=P/(3I_{ph}^2)$ and $X_t=Q/(3I_{ph}^2)$. Terminal impedance includes the load effect. Positive power enters the machine. With $p$ pole pairs, $n_s=60f/p$.
+\section*{Candidate inputs}\small\begin{longtable}{p{.33\linewidth}p{.59\linewidth}}
+machine\_id & SIM\_IM\_HEALTHY\_7p5kW\\
+family & Asynchronous\\
+mode & Motor\\
+flux & Radial\\
+connection & Y\\
+rotor & Squirrel cage\\
+network & Infinite grid\\
+saturation & Unsaturated\\
+frequency & 50\\
+pole\_pairs & 2\\
+rated\_voltage & 400\\
+rated\_current & 15.2\\
+rated\_power\_W & 7500\\
+rated\_power\_kind & Shaft output (motor)\\
+rated\_pf & 0.84\\
+rated\_pf\_type & Inductive\\
+rated\_speed & 1450\\
+rated\_efficiency & 0.85\\
+origin & Illustrative example\\
+source & Synthetic simulation (exact IM equivalent circuit, audit demo)\\
+conditions & Simulated balanced loaded operation at s=0.032 (1452 rpm), 400 V / 50 Hz\\
+threshold & 5\\
+reactive\_direction & Inductive\\
+va & 400\\
+vb & 400\\
+vc & 400\\
+ia & 13.4932\\
+ib & 13.4932\\
+ic & 13.4932\\
+active\_W & 7732.30\\
+speed\_rpm & 1452.00\\
+shaft\_W & 6466.57\\
+use\_rated\_V & No\\
+use\_rated\_PF & No\\
+parameter\_unit & Ohm\\
+model\_role & Entered case model\\
+rs & 0.78\\
+xs & 1.45\\
+rr & 0.62\\
+xr & 1.45\\
+rm & 320.0\\
+xm & 34.0\\
+test\_frequency & 50\\
+v0 & 400\\
+i0 & 6.5349\\
+p0 & 557.58\\
+vsc & 85\\
+isc & 15.5699\\
+psc & 985.62\\
+test\_circuit\_model & Circle only\\
+balanced & True\\
+phase\_system & Three-phase\\
+sequence & Direct\\
+\end{longtable}\section*{Results and derivations}
+\begin{longtable}{p{.28\linewidth}p{.19\linewidth}p{.42\linewidth}}Quantity & Value & Origin and basis \\ \hline \endhead
+Representative line voltage & 400 V & Calculated from readings / Mean of 3 entered RMS channel(s); all channels measured\\
+Representative line current & 13.4932 A & Calculated from readings / Mean of 3 entered RMS channel(s); all channels measured\\
+Winding phase voltage & 230.94 V & Estimated / Line to winding phase voltage\\
+Winding phase current & 13.4932 A & Estimated / Line to winding phase current\\
+Active power P & 7732.3 W & Illustrative / User-entered case value\\
+Reactive power Q (signed) & 5253.9 var & Estimated / |Q| with selected passive reactive direction\\
+Reactive power magnitude |Q| & 5253.9 var & Estimated / sqrt (S\textasciicircum{}2-P\textasciicircum{}2)\\
+Apparent power S & 9348.36 VA & Estimated / 3 Vphase Iphase\\
+Power factor magnitude & 0.827129  & Estimated / |P|/S\\
+Passive current lag angle & 34.1951 deg & Estimated / atan2(Q,P), passive current lag\\
+Terminal impedance |Z| & 17.1153 ohm & Estimated / Vphase/Iphase; terminal operating impedance\\
+Terminal equivalent R & 14.1566 ohm & Estimated / Signed |Z| PF (not winding Rs)\\
+Terminal equivalent X & 9.61901 ohm & Estimated / Signed |Z| sqrt (1-PF\textasciicircum{}2)\\
+Stator winding resistance Rs & 0.78 ohm & Entered parameter / Entered independent parameter (not inferred from terminal impedance)\\
+Stator / synchronous reactance Xs & 1.45 ohm & Entered parameter / Entered independent parameter (not inferred from terminal impedance)\\
+Referred rotor resistance Rr' & 0.62 ohm & Entered parameter / Entered independent parameter (not inferred from terminal impedance)\\
+Referred rotor reactance Xr' & 1.45 ohm & Entered parameter / Entered independent parameter (not inferred from terminal impedance)\\
+Core-loss branch Rm & 320 ohm & Entered parameter / Entered independent parameter (not inferred from terminal impedance)\\
+Magnetizing branch Xm & 34 ohm & Entered parameter / Entered independent parameter (not inferred from terminal impedance)\\
+Locked-rotor equivalent R & 1.35524 ohm & Test-derived / Locked rotor test at test frequency: Z=Vph/Iph; R=P/(3Iph\textasciicircum{}2); X=sqrt (Z\textasciicircum{}2-R\textasciicircum{}2)\\
+Locked-rotor equivalent X & 2.84566 ohm & Test-derived / Locked rotor test at test frequency: Z=Vph/Iph; R=P/(3Iph\textasciicircum{}2); X=sqrt (Z\textasciicircum{}2-R\textasciicircum{}2)\\
+Locked-rotor equivalent |Z| & 3.1519 ohm & Test-derived / Locked rotor test at test frequency: Z=Vph/Iph; R=P/(3Iph\textasciicircum{}2); X=sqrt (Z\textasciicircum{}2-R\textasciicircum{}2)\\
+No-load equivalent parallel R0 & 286.954 ohm & Test-derived / Parallel equivalent of no-load total power; includes rotational/stator losses\\
+No-load equivalent parallel X0 & 35.6106 ohm & Test-derived / No-load reactive branch equivalent (not uniquely Xm)\\
+Circle-model rotor resistance & 0.794627 ohm & Test-derived / Approximate constant no-load branch, circle model\\
+Circle-model series reactance & 3.06036 ohm & Test-derived / Circle series reactance; does not identify Xs and Xr separately\\
+Actual / estimated rotor speed & 1452 rpm & Illustrative / User-entered case value\\
+Actual / estimated slip & 0.032  & Calculated / (ns - n)/ns\\
+Synchronous speed & 1500 rpm & Calculated / 60 f / pole pairs\\
+Stator copper loss & 426.037 W & Model estimated / Entered induction equivalent circuit at measured/estimated slip\\
+Rotor copper loss & 220.382 W & Model estimated / Entered induction equivalent circuit at measured/estimated slip\\
+Core / effective no-load branch loss & 419.318 W & Model estimated / Entered induction equivalent circuit at measured/estimated slip\\
+Converted electromagnetic power & 6666.56 W & Model estimated / Entered induction equivalent circuit at measured/estimated slip\\
+Electromagnetic torque & 43.8437 N m & Model estimated / Entered induction equivalent circuit at measured/estimated slip\\
+Shaft power (magnitude) & 6466.57 W & Illustrative / User-entered case value\\
+Shaft torque (magnitude) & 42.5284 N m & Estimated / Shaft power / angular speed\\
+Efficiency (when shaft power known) & 83.6306 \% & Estimated / Known shaft and terminal powers only; external excitation losses not included\\
+Rated apparent power & 10530.9 VA & Estimated rated / sqrt 3 rated Vline  x  rated Iline\\
+Rated electrical active power magnitude & 8823.53 W & Estimated rated / Rated shaft output / rated efficiency\\
+Rated reactive power (signed) & 5748.44 var & Estimated rated / Rated S and P, passive reactive direction\\
+Rated line current & 15.2 A & Rated / Nameplate value\\
+Rated line voltage & 400 V & Rated / Nameplate value\\
+Rated PF magnitude & 0.84  & Rated / Nameplate value\\
+Winding impedance base & 15.1934 ohm & Estimated rated / 3 Vphase,rated\textasciicircum{}2 / Srated (winding base)\\
+Voltage magnitude imbalance & 0 \% & Calculated / 100 max |V - mean(V)| / mean(V)\\
+Current magnitude imbalance & 0 \% & Calculated / 100 max |I - mean(I)| / mean(I)\\
+Mean line voltage deviation & 0 \% & Calculated / 100 (mean V - nameplate V)/nameplate V\\
+Mean line current deviation & -11.2289 \% & Calculated / 100 (mean I - nameplate I)/nameplate I\\
+Nameplate slip & 0.0333333  & Calculated / (ns - rated speed)/ns; not actual slip\\
+\end{longtable}\normalsize
+\section*{Fault localization and diagnostic gaps}
+No abnormal location indicated (not proof of absence of incipient faults) (evidence coverage 88\%)
+\begin{longtable}{p{.48\linewidth}p{.18\linewidth}p{.26\linewidth}}Candidate location & Subsystem & Evidence score \\ \hline \endhead
+No fault indicated (within screening limits) & Overall & 70/100\\
+Rotor cage / broken bar / end-ring fault & Rotor & 0/100\\
+Mechanical overload / driven-load or bearing drag & Mechanical / Load & 0/100\\
+Measurement / sensor / sign / entry error & Instrumentation & 0/100\\
+Core loss / air-gap / magnetizing branch issue & Magnetic Circuit & 0/100\\
+Upstream supply voltage asymmetry / level deviation & Power Supply & 0/100\\
+Stator winding asymmetry / inter-turn fault & Stator Winding & 0/100\\
+Open phase / high-resistance terminal connection & Terminals / Connection & 0/100\\
+\end{longtable}
+\textbf{Recommended next tests:}\par 
+1. Log at least 5 verified healthy readings in AC\_Records.xlsx for z-score baselines.\par 
+2. Acquire steady-state high-resolution current for MCSA sidebands f(1 +/- 2s) or a compatible startup trace.\par 
+Heuristic multi-evidence support score (0-100), NOT a calibrated probability. Fuses physical rules, test estimates, Excel/DB similarity, and optional exploratory startup ML. Use recommended next tests to close evidence gaps and confirm the physical fault location.
+\clearpage\section*{Operating point}
+SIM\_IM\_HEALTHY\_7p5kW
+\par\includegraphics[width=\linewidth,height=.78\textheight,keepaspectratio]{plot0.png}
+\clearpage\section*{Selected characteristics}
+SIM\_IM\_HEALTHY\_7p5kW
+\par\includegraphics[width=\linewidth,height=.78\textheight,keepaspectratio]{plot1.png}
+\clearpage\section*{Electrical diagram}
+SIM\_IM\_HEALTHY\_7p5kW
+\par\includegraphics[width=\linewidth,height=.78\textheight,keepaspectratio]{plot2.png}
+\clearpage\section*{Time series / v\_a\_V / reconstructed}
+SIM\_IM\_HEALTHY\_7p5kW
+\par\includegraphics[width=\linewidth,height=.78\textheight,keepaspectratio]{plot3.png}
+\clearpage\section*{Normalized MMF / schematic field}
+SIM\_IM\_HEALTHY\_7p5kW
+\par\includegraphics[width=\linewidth,height=.78\textheight,keepaspectratio]{plot4.png}
+\clearpage\section*{Fault localization evidence}
+SIM\_IM\_HEALTHY\_7p5kW
+\par\includegraphics[width=\linewidth,height=.78\textheight,keepaspectratio]{plot5.png}
+\end{document}

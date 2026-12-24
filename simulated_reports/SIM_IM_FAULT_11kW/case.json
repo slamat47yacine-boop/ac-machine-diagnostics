@@ -1,0 +1,699 @@
+{
+  "inputs": {
+    "machine_id": "SIM_IM_FAULT_11kW",
+    "family": "Asynchronous",
+    "mode": "Motor",
+    "flux": "Radial",
+    "connection": "Y",
+    "rotor": "Squirrel cage",
+    "network": "Infinite grid",
+    "saturation": "Unknown",
+    "frequency": "50",
+    "pole_pairs": "2",
+    "rated_voltage": "400",
+    "rated_current": "20.5",
+    "rated_power_W": "11000",
+    "rated_power_kind": "Shaft output (motor)",
+    "rated_apparent_VA": "",
+    "rated_pf": "0.85",
+    "rated_pf_type": "Inductive",
+    "rated_field_A": "",
+    "rated_speed": "1460",
+    "rated_efficiency": "",
+    "origin": "Illustrative example",
+    "source": "Synthetic simulation (severe phase-A asymmetry / near-open fault)",
+    "conditions": "Simulated fault: Ia=0.8 A (near-open), Ib=26.5 A, Ic=25.9 A vs In=20.5 A",
+    "threshold": "5",
+    "reactive_direction": "Inductive",
+    "va": "398",
+    "vb": "401",
+    "vc": "399",
+    "ia": "0.8",
+    "ib": "26.5",
+    "ic": "25.9",
+    "active_W": "",
+    "reactive_var": "",
+    "apparent_VA": "",
+    "pf": "",
+    "speed_rpm": "1412",
+    "field_A": "",
+    "shaft_W": "",
+    "shaft_torque_Nm": "",
+    "use_rated_V": "No",
+    "use_rated_PF": "No",
+    "parameter_unit": "Ohm",
+    "model_role": "Entered case model",
+    "rs": "0.45",
+    "xs": "1.10",
+    "xd": "",
+    "xq": "",
+    "rr": "0.52",
+    "xr": "1.10",
+    "rm": "240",
+    "xm": "26",
+    "emf": "",
+    "leakage": "",
+    "alpha": "",
+    "dc_r_line": "",
+    "dc_voltage": "",
+    "dc_current": "",
+    "terminal_r": "",
+    "terminal_x": "",
+    "terminal_z": "",
+    "test_frequency": "",
+    "v0": "",
+    "i0": "",
+    "p0": "",
+    "vsc": "",
+    "isc": "",
+    "psc": "",
+    "test_circuit_model": "Circle only",
+    "leakage_split": "",
+    "occ_E": "",
+    "scc_I": "",
+    "test_excitation": "",
+    "slip_V": "",
+    "slip_I_min": "",
+    "slip_I_max": "",
+    "Jd": "",
+    "Vd": "",
+    "Id": "",
+    "balanced": false,
+    "phase_system": "Three-phase",
+    "sequence": "Unbalanced"
+  },
+  "results": [
+    {
+      "quantity": "Representative line voltage",
+      "value": 399.3333333333333,
+      "unit": "V",
+      "origin": "Calculated from readings",
+      "basis": "Mean of 3 entered RMS channel(s); all channels measured",
+      "key": "voltage_V"
+    },
+    {
+      "quantity": "Representative line current",
+      "value": 17.73333333333333,
+      "unit": "A",
+      "origin": "Calculated from readings",
+      "basis": "Mean of 3 entered RMS channel(s); all channels measured",
+      "key": "current_A"
+    },
+    {
+      "quantity": "Winding phase voltage",
+      "value": null,
+      "unit": "V",
+      "origin": "Unknown",
+      "basis": "Insufficient independent information for this quantity.",
+      "key": "phase_V"
+    },
+    {
+      "quantity": "Winding phase current",
+      "value": null,
+      "unit": "A",
+      "origin": "Unknown",
+      "basis": "Insufficient independent information for this quantity.",
+      "key": "phase_I"
+    },
+    {
+      "quantity": "Active power P",
+      "value": null,
+      "unit": "W",
+      "origin": "Unknown",
+      "basis": "Enter PF or Q with V/I, or an identified circuit at known slip.",
+      "key": "active_W"
+    },
+    {
+      "quantity": "Reactive power Q (signed)",
+      "value": null,
+      "unit": "var",
+      "origin": "Unknown",
+      "basis": "Enter Q or specify reactive direction when |Q| can be calculated.",
+      "key": "reactive_var"
+    },
+    {
+      "quantity": "Reactive power magnitude |Q|",
+      "value": null,
+      "unit": "var",
+      "origin": "Unknown",
+      "basis": "Insufficient independent information for this quantity.",
+      "key": "Q_abs"
+    },
+    {
+      "quantity": "Apparent power S",
+      "value": null,
+      "unit": "VA",
+      "origin": "Unknown",
+      "basis": "Insufficient independent information for this quantity.",
+      "key": "apparent_VA"
+    },
+    {
+      "quantity": "Power factor magnitude",
+      "value": null,
+      "unit": "",
+      "origin": "Unknown",
+      "basis": "Insufficient independent information for this quantity.",
+      "key": "pf"
+    },
+    {
+      "quantity": "Passive current lag angle",
+      "value": null,
+      "unit": "deg",
+      "origin": "Unknown",
+      "basis": "Insufficient independent information for this quantity.",
+      "key": "angle_deg"
+    },
+    {
+      "quantity": "Terminal impedance |Z|",
+      "value": null,
+      "unit": "ohm",
+      "origin": "Unknown",
+      "basis": "Insufficient independent information for this quantity.",
+      "key": "terminal_z"
+    },
+    {
+      "quantity": "Terminal equivalent R",
+      "value": null,
+      "unit": "ohm",
+      "origin": "Unknown",
+      "basis": "Insufficient independent information for this quantity.",
+      "key": "terminal_r"
+    },
+    {
+      "quantity": "Terminal equivalent X",
+      "value": null,
+      "unit": "ohm",
+      "origin": "Unknown",
+      "basis": "Insufficient independent information for this quantity.",
+      "key": "terminal_x"
+    },
+    {
+      "quantity": "Stator winding resistance Rs",
+      "value": 0.45,
+      "unit": "ohm",
+      "origin": "Entered parameter",
+      "basis": "Entered independent parameter (not inferred from terminal impedance)",
+      "key": "rs"
+    },
+    {
+      "quantity": "Stator / synchronous reactance Xs",
+      "value": 1.1,
+      "unit": "ohm",
+      "origin": "Entered parameter",
+      "basis": "Entered independent parameter (not inferred from terminal impedance)",
+      "key": "xs"
+    },
+    {
+      "quantity": "Referred rotor resistance Rr\u2032",
+      "value": 0.52,
+      "unit": "ohm",
+      "origin": "Entered parameter",
+      "basis": "Entered independent parameter (not inferred from terminal impedance)",
+      "key": "rr"
+    },
+    {
+      "quantity": "Referred rotor reactance Xr\u2032",
+      "value": 1.1,
+      "unit": "ohm",
+      "origin": "Entered parameter",
+      "basis": "Entered independent parameter (not inferred from terminal impedance)",
+      "key": "xr"
+    },
+    {
+      "quantity": "Core-loss branch Rm",
+      "value": 240.0,
+      "unit": "ohm",
+      "origin": "Entered parameter",
+      "basis": "Entered independent parameter (not inferred from terminal impedance)",
+      "key": "rm"
+    },
+    {
+      "quantity": "Magnetizing branch Xm",
+      "value": 26.0,
+      "unit": "ohm",
+      "origin": "Entered parameter",
+      "basis": "Entered independent parameter (not inferred from terminal impedance)",
+      "key": "xm"
+    },
+    {
+      "quantity": "Locked-rotor equivalent R",
+      "value": null,
+      "unit": "ohm",
+      "origin": "Unknown",
+      "basis": "Insufficient independent information for this quantity.",
+      "key": "R_locked"
+    },
+    {
+      "quantity": "Locked-rotor equivalent X",
+      "value": null,
+      "unit": "ohm",
+      "origin": "Unknown",
+      "basis": "Insufficient independent information for this quantity.",
+      "key": "X_locked"
+    },
+    {
+      "quantity": "Locked-rotor equivalent |Z|",
+      "value": null,
+      "unit": "ohm",
+      "origin": "Unknown",
+      "basis": "Insufficient independent information for this quantity.",
+      "key": "Z_locked"
+    },
+    {
+      "quantity": "No-load equivalent parallel R0",
+      "value": null,
+      "unit": "ohm",
+      "origin": "Unknown",
+      "basis": "Insufficient independent information for this quantity.",
+      "key": "R0"
+    },
+    {
+      "quantity": "No-load equivalent parallel X0",
+      "value": null,
+      "unit": "ohm",
+      "origin": "Unknown",
+      "basis": "Insufficient independent information for this quantity.",
+      "key": "X0"
+    },
+    {
+      "quantity": "Circle-model rotor resistance",
+      "value": null,
+      "unit": "ohm",
+      "origin": "Unknown",
+      "basis": "Insufficient independent information for this quantity.",
+      "key": "circle_rr"
+    },
+    {
+      "quantity": "Circle-model series reactance",
+      "value": null,
+      "unit": "ohm",
+      "origin": "Unknown",
+      "basis": "Insufficient independent information for this quantity.",
+      "key": "circle_x"
+    },
+    {
+      "quantity": "Actual / estimated rotor speed",
+      "value": 1412.0,
+      "unit": "rpm",
+      "origin": "Illustrative",
+      "basis": "User-entered case value",
+      "key": "speed_rpm"
+    },
+    {
+      "quantity": "Actual / estimated slip",
+      "value": 0.058666666666666645,
+      "unit": "",
+      "origin": "Calculated",
+      "basis": "(ns \u2212 n)/ns",
+      "key": "slip"
+    },
+    {
+      "quantity": "Synchronous speed",
+      "value": 1500.0,
+      "unit": "rpm",
+      "origin": "Calculated",
+      "basis": "60 f / pole pairs",
+      "key": "ns"
+    },
+    {
+      "quantity": "Stator copper loss",
+      "value": 618.1650000000001,
+      "unit": "W",
+      "origin": "Estimated",
+      "basis": "Rs(Ia\u00b2+Ib\u00b2+Ic\u00b2)",
+      "key": "stator_loss_W"
+    },
+    {
+      "quantity": "Rotor copper loss",
+      "value": null,
+      "unit": "W",
+      "origin": "Unknown",
+      "basis": "Insufficient independent information for this quantity.",
+      "key": "rotor_loss_W"
+    },
+    {
+      "quantity": "Core / effective no-load branch loss",
+      "value": null,
+      "unit": "W",
+      "origin": "Unknown",
+      "basis": "Insufficient independent information for this quantity.",
+      "key": "core_loss_W"
+    },
+    {
+      "quantity": "Converted electromagnetic power",
+      "value": null,
+      "unit": "W",
+      "origin": "Unknown",
+      "basis": "Insufficient independent information for this quantity.",
+      "key": "converted_W"
+    },
+    {
+      "quantity": "Electromagnetic torque",
+      "value": null,
+      "unit": "N m",
+      "origin": "Unknown",
+      "basis": "Insufficient independent information for this quantity.",
+      "key": "torque_Nm"
+    },
+    {
+      "quantity": "Shaft power (magnitude)",
+      "value": null,
+      "unit": "W",
+      "origin": "Unknown",
+      "basis": "Insufficient independent information for this quantity.",
+      "key": "shaft_W"
+    },
+    {
+      "quantity": "Shaft torque (magnitude)",
+      "value": null,
+      "unit": "N m",
+      "origin": "Unknown",
+      "basis": "Insufficient independent information for this quantity.",
+      "key": "shaft_torque_Nm"
+    },
+    {
+      "quantity": "Efficiency (when shaft power known)",
+      "value": null,
+      "unit": "%",
+      "origin": "Unknown",
+      "basis": "Insufficient independent information for this quantity.",
+      "key": "efficiency"
+    },
+    {
+      "quantity": "Rated apparent power",
+      "value": 14202.816622064793,
+      "unit": "VA",
+      "origin": "Estimated rated",
+      "basis": "\u221a3 rated Vline \u00d7 rated Iline",
+      "key": "rated_S"
+    },
+    {
+      "quantity": "Rated electrical active power magnitude",
+      "value": 12072.394128755073,
+      "unit": "W",
+      "origin": "Estimated rated",
+      "basis": "Rated S \u00d7 rated PF",
+      "key": "rated_P"
+    },
+    {
+      "quantity": "Rated reactive power (signed)",
+      "value": 7481.79791226681,
+      "unit": "var",
+      "origin": "Estimated rated",
+      "basis": "Rated S and P, passive reactive direction",
+      "key": "rated_Q"
+    },
+    {
+      "quantity": "Rated line current",
+      "value": 20.5,
+      "unit": "A",
+      "origin": "Rated",
+      "basis": "Nameplate value",
+      "key": "rated_I"
+    },
+    {
+      "quantity": "Rated line voltage",
+      "value": 400.0,
+      "unit": "V",
+      "origin": "Rated",
+      "basis": "Nameplate value",
+      "key": "rated_V"
+    },
+    {
+      "quantity": "Rated PF magnitude",
+      "value": 0.85,
+      "unit": "",
+      "origin": "Rated",
+      "basis": "Nameplate value",
+      "key": "rated_pf"
+    },
+    {
+      "quantity": "Winding impedance base",
+      "value": 11.265371106139042,
+      "unit": "ohm",
+      "origin": "Estimated rated",
+      "basis": "3 Vphase,rated\u00b2 / Srated (winding base)",
+      "key": "base_Z"
+    },
+    {
+      "quantity": "Voltage magnitude imbalance",
+      "value": 0.417362270450756,
+      "unit": "%",
+      "origin": "Calculated",
+      "basis": "100 max |V - mean(V)| / mean(V)"
+    },
+    {
+      "quantity": "Current magnitude imbalance",
+      "value": 95.48872180451127,
+      "unit": "%",
+      "origin": "Calculated",
+      "basis": "100 max |I - mean(I)| / mean(I)"
+    },
+    {
+      "quantity": "Mean line voltage deviation",
+      "value": -0.1666666666666714,
+      "unit": "%",
+      "origin": "Calculated",
+      "basis": "100 (mean V - nameplate V)/nameplate V"
+    },
+    {
+      "quantity": "Mean line current deviation",
+      "value": -13.495934959349588,
+      "unit": "%",
+      "origin": "Calculated",
+      "basis": "100 (mean I - nameplate I)/nameplate I"
+    },
+    {
+      "quantity": "Voltage negative sequence",
+      "value": null,
+      "unit": "%",
+      "origin": "Unknown",
+      "basis": "100 |negative sequence| / |positive sequence|"
+    },
+    {
+      "quantity": "Current negative sequence",
+      "value": null,
+      "unit": "%",
+      "origin": "Unknown",
+      "basis": "100 |negative sequence| / |positive sequence|"
+    },
+    {
+      "quantity": "Nameplate slip",
+      "value": 0.026666666666666616,
+      "unit": "",
+      "origin": "Calculated",
+      "basis": "(ns - rated speed)/ns; not actual slip"
+    }
+  ],
+  "findings": [
+    {
+      "level": "Abnormal",
+      "title": "Current magnitude imbalance",
+      "evidence": "95.49% (largest deviation: phase A).",
+      "limitation": "Possible supply, winding or connection asymmetry; inter-turn fault not uniquely identified."
+    },
+    {
+      "level": "Abnormal",
+      "title": "Near-zero current in one phase",
+      "evidence": "Minimum phase current <= 5% of maximum.",
+      "limitation": "Possible open phase, sensor issue or connection issue; not confirmed."
+    },
+    {
+      "level": "Abnormal",
+      "title": "Current above nameplate",
+      "evidence": "Peak phase RMS 26.5 A vs rated 20.5 A.",
+      "limitation": "Load, voltage and duty may explain this; fault severity not determined."
+    },
+    {
+      "level": "Abnormal",
+      "title": "Current above rated: B",
+      "evidence": "26.5 A versus rated 20.5 A (+29.3%).",
+      "limitation": "Load, supply and machine condition can contribute. Not a fault severity estimate."
+    },
+    {
+      "level": "Abnormal",
+      "title": "Current above rated: C",
+      "evidence": "25.9 A versus rated 20.5 A (+26.3%).",
+      "limitation": "Load, supply and machine condition can contribute. Not a fault severity estimate."
+    },
+    {
+      "level": "Info",
+      "title": "Closest current shape: Phase A open",
+      "evidence": "Published fault | RMS distance 0.03476 | Practical Test on the Operation of the Three-Phase Induction Motor under Single-Phasing Fault (2024), Applied Sciences 14(11), 4690, Tables 1\u20133, DOI 10.3390/app14114690",
+      "limitation": "Phase currents divided by their mean. Similarity alone cannot establish health or fault. Published examples may match themselves."
+    },
+    {
+      "level": "Info",
+      "title": "Database reference: Stator inter-turn short circuit (ITSC)",
+      "evidence": "Qualitative symptom overlap; Joksimovic & Penman 2000; Benbouzid 2000",
+      "limitation": "Source verification: N. Not a fault classification; no thresholds or model parameters imported."
+    },
+    {
+      "level": "Info",
+      "title": "Database reference: Supply voltage unbalance",
+      "evidence": "Qualitative symptom overlap; NEMA MG-1; Benbouzid 2000",
+      "limitation": "Source verification: N. Not a fault classification; no thresholds or model parameters imported."
+    }
+  ],
+  "localization": {
+    "status": "Leading location: Open phase / blown fuse / loose connection (Phase A) (Terminals / Connection)",
+    "coverage_pct": 75.0,
+    "top_location": "Open phase / blown fuse / loose connection (Phase A)",
+    "top_subsystem": "Terminals / Connection",
+    "top_score": 93.2,
+    "hypotheses": [
+      {
+        "key": "open_phase",
+        "location": "Open phase / blown fuse / loose connection (Phase A)",
+        "subsystem": "Terminals / Connection",
+        "score": 93.2,
+        "raw_support": 121.0,
+        "raw_contradict": 0,
+        "supporting": [
+          "Near-zero current in phase A (0.8 A vs max 26.5 A).",
+          "Extreme current magnitude imbalance (95.5%).",
+          "Healthy/remaining phase(s) B, C overloaded above rated 20.5 A.",
+          "Current pattern matches reference 'Phase A open' (distance 0.0348)."
+        ],
+        "contradicting": [],
+        "missing": [],
+        "next_tests": [
+          "Check fuse, contactor pole, terminal lug, and phase A continuity (DC resistance).",
+          "Measure phase-to-phase DC resistances (AB, BC, CA) to distinguish open winding vs supply/fuse."
+        ]
+      },
+      {
+        "key": "im_rotor",
+        "location": "Rotor cage / broken bar / end-ring fault",
+        "subsystem": "Rotor",
+        "score": 35.9,
+        "raw_support": 20.0,
+        "raw_contradict": 0,
+        "supporting": [
+          "Slip (0.0587) exceeds 125% of rated slip (0.0267) without uniform overcurrent."
+        ],
+        "contradicting": [],
+        "missing": [
+          "No reduced-voltage startup recording attached for rotor-bar ML screening."
+        ],
+        "next_tests": [
+          "Acquire steady-state high-resolution current for MCSA sidebands f(1 \u00b1 2s) or a compatible startup trace."
+        ]
+      },
+      {
+        "key": "im_overload",
+        "location": "Mechanical overload / driven-load or bearing drag",
+        "subsystem": "Mechanical / Load",
+        "score": 19.4,
+        "raw_support": 24.0,
+        "raw_contradict": 22.0,
+        "supporting": [
+          "Measured speed (1412 rpm) below rated speed (1460 rpm)."
+        ],
+        "contradicting": [
+          "Strong phase asymmetry is not typical of pure symmetric mechanical overload."
+        ],
+        "missing": [
+          "No shaft torque/power measurement to confirm mechanical load demand."
+        ],
+        "next_tests": [
+          "Check driven load / shaft torque / bearing drag (decoupled no-load run)."
+        ]
+      },
+      {
+        "key": "measurement_error",
+        "location": "Measurement / sensor / sign / entry error",
+        "subsystem": "Instrumentation",
+        "score": 11.5,
+        "raw_support": 12.0,
+        "raw_contradict": 10.0,
+        "supporting": [
+          "Near-zero current on phase A despite balanced line voltages \u2014 rule out open CT/clamp."
+        ],
+        "contradicting": [
+          "No algebraic or sign contradictions detected in entered readings."
+        ],
+        "missing": [],
+        "next_tests": [
+          "Swap/check current probe on phase A to exclude sensor disconnection."
+        ]
+      },
+      {
+        "key": "im_core_mag",
+        "location": "Core loss / air-gap / magnetizing branch issue",
+        "subsystem": "Magnetic Circuit",
+        "score": 0.0,
+        "raw_support": 0,
+        "raw_contradict": 0,
+        "supporting": [],
+        "contradicting": [],
+        "missing": [
+          "No-load test (V0, I0, P0) missing \u2014 cannot assess core/magnetizing branch."
+        ],
+        "next_tests": [
+          "Perform no-load test (essai \u00e0 vide) at rated voltage and frequency."
+        ]
+      },
+      {
+        "key": "stator_winding",
+        "location": "Stator winding asymmetry / inter-turn fault",
+        "subsystem": "Stator Winding",
+        "score": 0.0,
+        "raw_support": 0,
+        "raw_contradict": 12.0,
+        "supporting": [],
+        "contradicting": [
+          "Complete phase loss is better explained by an open phase/connection than a mild inter-turn short."
+        ],
+        "missing": [],
+        "next_tests": [
+          "Measure per-phase DC winding resistance (all 3 line pairs) and compare balance (<1\u20132%).",
+          "Perform insulation resistance (megger) and/or surge comparison test to confirm turn-to-turn fault."
+        ]
+      },
+      {
+        "key": "supply_unbalance",
+        "location": "Upstream supply voltage asymmetry / level deviation",
+        "subsystem": "Power Supply",
+        "score": 0.0,
+        "raw_support": 0,
+        "raw_contradict": 35.0,
+        "supporting": [],
+        "contradicting": [
+          "Line voltages are balanced (0.42% <= 5%)."
+        ],
+        "missing": [],
+        "next_tests": []
+      },
+      {
+        "key": "healthy",
+        "location": "No fault indicated (within screening limits)",
+        "subsystem": "Overall",
+        "score": 0.0,
+        "raw_support": 0,
+        "raw_contradict": 100.0,
+        "supporting": [],
+        "contradicting": [
+          "Active warning prevents healthy conclusion: Current magnitude imbalance",
+          "Active warning prevents healthy conclusion: Near-zero current in one phase",
+          "Active warning prevents healthy conclusion: Current above nameplate",
+          "Active warning prevents healthy conclusion: Current above rated: B"
+        ],
+        "missing": [
+          "No matched healthy baseline in Excel for identical machine/conditions."
+        ],
+        "next_tests": [
+          "Log at least 5 verified healthy readings in AC_Records.xlsx for z-score baselines."
+        ]
+      }
+    ],
+    "next_tests": [
+      "Check fuse, contactor pole, terminal lug, and phase A continuity (DC resistance).",
+      "Measure phase-to-phase DC resistances (AB, BC, CA) to distinguish open winding vs supply/fuse.",
+      "Acquire steady-state high-resolution current for MCSA sidebands f(1 \u00b1 2s) or a compatible startup trace.",
+      "Check driven load / shaft torque / bearing drag (decoupled no-load run)."
+    ],
+    "disclaimer": "Heuristic multi-evidence support score (0\u2013100), NOT a calibrated probability. Fuses physical rules, test estimates, Excel/DB similarity, and optional exploratory startup ML. Use recommended next tests to close evidence gaps and confirm the physical fault location."
+  },
+  "curves": {}
+}

@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ac-machine-diagnostics"
+version = "0.9.0"
+description = "Offline AC machine electrical diagnosis and estimation"
+requires-python = ">=3.14"
+dependencies = ["numpy", "scipy", "pandas", "openpyxl", "scikit-learn", "matplotlib"]
+
+[project.optional-dependencies]
+dev = ["pytest", "pyinstaller"]
+legacy = ["reportlab", "PySide6", "pyqtgraph"]
+
+[project.scripts]
+acdiag = "acdiag.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.setuptools.package-data]
+acdiag = ["data/*.xlsx", "data/*.json", "data/generator/*.csv", "data/startup/*.dat", "data/startup/*.txt"]

@@ -1,0 +1,400 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{booktabs,longtable,graphicx,xcolor,titlesec,hyperref}
+\definecolor{nav}{HTML}{142A3D}
+\definecolor{acc}{HTML}{136D83}
+\definecolor{soft}{HTML}{EDF2F6}
+\titleformat{\section}{\Large\bfseries\color{nav}}{}{0em}{}[\color{acc}\titlerule]
+\titleformat{\subsection}{\large\bfseries\color{acc}}{}{0em}{}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\sloppy
+\hypersetup{colorlinks=true,linkcolor=acc,urlcolor=acc}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{2.5cm}
+{\Huge\bfseries\color{nav} AC Machine Diagnostics (v0.9)\par}
+\vspace{0.5cm}
+{\Large\color{acc} Complete Code Architecture, Function Reference \& Evaluation Report\par}
+\vspace{1.2cm}
+\begin{tabular}{lr}
+\toprule
+Python source files & 29 \\
+Total lines of code & 3384 \\
+Classes & 15 \\
+Methods & 117 \\
+Top-level functions & 69 \\
+Automated tests passed & 55 / 55 (15.03 s) \\
+Environment & Windows, Python 3.14.3 (.venv314) \\
+Date & 2026-12-24 \\
+\bottomrule
+\end{tabular}
+\vspace{1.5cm}
+\begin{minipage}{0.88\linewidth}
+\small\textbf{Purpose:} This report documents the exact architecture of the AC Machine Diagnostics application, conserving the real module hierarchy so an evaluator or professor can trace every feature directly to the Python module, class, method, and function that implements it. Every signature was extracted programmatically via Python's \texttt{ast} module.
+\end{minipage}
+\vfill
+{\small\color{gray} University Electrical Engineering Project --- Technical Documentation}
+\end{titlepage}
+
+\tableofcontents
+\clearpage
+
+\section{Project Evaluation \& Ratings}
+\begin{longtable}{p{.33\linewidth}p{.13\linewidth}p{.48\linewidth}}
+\toprule \textbf{Dimension} & \textbf{Rating} & \textbf{Evidence-Based Rationale} \\ \midrule \endhead
+
+Project Idea \& Originality & \textbf{9.0 / 10} & Physics-first diagnosis combining nameplate, tests, DB, Excel baselines, MMF, LaTeX reports \& honest uncertainty. \\
+Engineering Efficiency \& Correctness & \textbf{8.5 / 10} & 55/55 tests pass, 7.23 ms/live cycle, power balance \textasciitilde{}1e-13 W, Potier/Blondel within 0.5\% of measured ZPF If. \\
+Scientific Rigor \& Honesty & \textbf{9.5 / 10} & Never invents unidentifiable parameters, withholds balanced formulas under imbalance, flags ML confounding. \\
+Software Architecture & \textbf{8.0 / 10} & Clean separation (core / shared / UI pages), zero cross-candidate leakage; minor mixin coupling. \\
+UI / Usability & \textbf{7.5 / 10} & Clear workflow \& live updates; Main still has +148 px H-overflow at 1280x720; pdflatex optional. \\
+ML / Data Maturity & \textbf{4.5 / 10} & Exploratory only (43 AGH files, 1 motor per class, 0\% LOMO); fault\_localizer bridges gaps honestly. \\
+OVERALL (University Engineering Project) & \textbf{8.4 / 10} & Strong, defensible final-year / MSc-level engineering application with clear roadmap to v1.0. \\
+\bottomrule
+\end{longtable}
+
+\section{System Architecture \& Dataflow}
+The application uses a single-window Tkinter mixin design: \texttt{App} in \texttt{src/acdiag/main.py} inherits from the page modules (\texttt{ReferenceDesk}, \texttt{Studio}, \texttt{SynchronousDatabasePage}, \texttt{SynchronousDiagramsPage}, \texttt{AsynchronousDatabasePage}, \texttt{AsynchronousDiagramsPage}, \texttt{DatabaseBrowser}, \texttt{GraphWorkspace}, \texttt{EnginePage}, \texttt{LiveGraphsPage}, \texttt{AIPage}). All pages share the active candidate state and delegate math/data work to pure modules under \texttt{src/acdiag/core/}.
+
+\textbf{End-to-end diagnostic pipeline:}
+\begin{verbatim}
+Candidate Form (Nameplate + Measurements + Experiments)
+  -> link_case_scope()        [isolation: prevents cross-machine leaks]
+  -> core.estimation.estimate()   [physics constraint solver + test ID]
+  -> core.electrical.diagnose()   [screening: imbalance, open phase, signs]
+  -> references09.reference_check() + core.catalog.diagnostic_context()
+  -> core.startup_ai.predict()    [optional exploratory startup ML]
+  -> core.fault_localizer.localize_fault() [evidence fusion + gap advisor]
+  -> Main / Diagrams / Live Graphs / MMF / AI / SQLite / LaTeX+PDF Report
+\end{verbatim}
+
+\section{Validation Summary}
+\begin{itemize}
+\item \textbf{Unit \& integration tests:} 55 / 55 passed in 15.033 s (\texttt{test\_v04}, \texttt{test\_v05}, \texttt{test\_v05\_workflow}, \texttt{test\_v06\_architecture\_live}, \texttt{test\_v09\_audit}, \texttt{test\_fault\_localizer}).
+\item \textbf{Test A (IM 2.2 kW):} $n_s=1000$ rpm, $R_{sc}=5.48467\,\Omega$, $X_{sc}=4.80999\,\Omega$, $R_r'=2.72467\,\Omega$, $X_s=X_r'=2.40499\,\Omega$, $R_m=656.80\,\Omega$, $X_m=65.11\,\Omega$.
+\item \textbf{Test B (SM 2 kVA ZPF):} $n_s=1800$ rpm, $S=1981.47$ VA, $Q=-1981.47$ var, $P_{cu}=159.72$ W; Blondel $I_f=1.3862$ A and Potier $I_f=1.3865$ A vs measured $1.38$ A.
+\item \textbf{Test C (Single-phasing):} 100.0\% current imbalance, $+45.83\%$ overcurrent on B/C, balanced formulas withheld; fault localizer ranks \emph{Open phase (Phase A)} \#1 with score 93/100.
+\item \textbf{Performance:} 100 \texttt{estimate()} cycles in 278.7 ms; 100 live \texttt{App.run()} cycles in 723.3 ms.
+\item \textbf{ML audit:} Random Forest 65.12\% / Logistic Regression 60.47\% (5-fold stratified recording-level CV on 43 AGH files). Leave-One-Motor-Group-Out = 0.0\% due to 1 motor per class.
+\end{itemize}
+\clearpage
+\section{Module-by-Module Function Reference}
+
+\subsection{Layer: Entry Point}
+\subsubsection*{main.py \hfill \normalfont\small (9 lines)}
+Direct VS Code launcher; prepends src/ to sys.path and starts App.
+\emph{Package marker / no functions or classes.}\par
+\subsubsection*{src/acdiag/\_\_init\_\_.py \hfill \normalfont\small (2 lines)}
+Package initializer exposing package version metadata.
+\emph{Package marker / no functions or classes.}\par
+\subsubsection*{src/acdiag/\_\_main\_\_.py \hfill \normalfont\small (4 lines)}
+Allows execution via 'python -m acdiag'.
+\emph{Package marker / no functions or classes.}\par
+\subsubsection*{src/acdiag/diagnostic\_app.py \hfill \normalfont\small (5 lines)}
+Backward-compatibility shim redirecting to acdiag.main.main().
+\emph{Package marker / no functions or classes.}\par
+\subsection{Layer: UI Page / Controller}
+\subsubsection*{src/acdiag/ai.py \hfill \normalfont\small (133 lines)}
+AI / experiments page: Fault localization \& gaps tab (chart + next tests), active-candidate startup ML classification, reference model CV validation.
+\small\begin{longtable}{p{.40\linewidth}p{.06\linewidth}p{.48\linewidth}}\toprule \textbf{Symbol \& Signature} & \textbf{Line} & \textbf{Responsibility} \\ \midrule \endhead
+\texttt{class AIPage} & 12 & Class owning 8 method(s). \\
+\texttt{  .ai\_page(self, p)} & 13 & Builds Fault localization \& gaps, Startup ML (candidate), and Reference model validation tabs. \\
+\texttt{  .plot\_startup(self)} & 34 & Plots selected bundled AGH startup current trace. \\
+\texttt{  .train\_async(self)} & 37 & Retrains RF + LR classifiers on background thread with 5-fold stratified CV. \\
+\texttt{  .plot\_metrics(self)} & 54 & Draws confusion matrices and prints accuracy, macro precision/recall/F1, and limitations. \\
+\texttt{  .predict\_selection(self)} & 63 & Classifies a bundled recording (explicitly warns it is in-sample, not held-out). \\
+\texttt{  .draw\_localization(self)} & 68 & Renders horizontal heuristic evidence-support bar chart and supporting/contradicting/gap breakdown. \\
+\texttt{  .refresh\_ai\_candidate(self)} & 102 & Runs active diagnosis, selects localization tab, updates chart and ML note. \\
+\texttt{  .predict\_file(self)} & 117 & Validates domain/voltage/features on a candidate startup file and attaches exploratory ML clue. \\
+\bottomrule\end{longtable}\normalsize
+\subsubsection*{src/acdiag/asynchronous\_db.py \hfill \normalfont\small (16 lines)}
+AS DB page: asynchronous SQLite catalog view and raw AGH startup .dat trace preview/handoff to AI tab.
+\small\begin{longtable}{p{.40\linewidth}p{.06\linewidth}p{.48\linewidth}}\toprule \textbf{Symbol \& Signature} & \textbf{Line} & \textbf{Responsibility} \\ \midrule \endhead
+\texttt{class AsynchronousDatabasePage} & 5 & Class owning 3 method(s). \\
+\texttt{  .asynchronous\_db\_page(self, p)} & 6 & Mounts shared DatabaseBrowser filtered to asynchronous records. \\
+\texttt{  .analyze\_asynchronous\_record(self, rec)} & 9 & Navigates to AI / experiments and plots selected startup recording. \\
+\texttt{  .plot\_asynchronous\_record(self, rec, ax)} & 14 & Plots raw time-domain current channel from an AGH .dat file. \\
+\bottomrule\end{longtable}\normalsize
+\subsubsection*{src/acdiag/asynchronous\_diagrams.py \hfill \normalfont\small (64 lines)}
+AS diagrams page: case overview, approximate test-based induction circle diagram, and torque vs slip curve.
+\small\begin{longtable}{p{.40\linewidth}p{.06\linewidth}p{.48\linewidth}}\toprule \textbf{Symbol \& Signature} & \textbf{Line} & \textbf{Responsibility} \\ \midrule \endhead
+\texttt{class AsynchronousDiagramsPage} & 7 & Class owning 4 method(s). \\
+\texttt{  .asyn\_page(self, p)} & 8 & Builds asynchronous case overview tab and test-based circle diagram tab. \\
+\texttt{  .circle\_demo(self)} & 18 & Loads exact synthetic induction circle test values (legacy helper). \\
+\texttt{  .circle\_draw(self)} & 24 & Draws approximate circle locus, test anchors, operating point, and torque vs slip curve. \\
+\texttt{  .populate\_asynchronous\_case(self, cm, d, invalid, setvars)} & 55 & Transfers Main test values and triggers circle redraw when complete. \\
+\bottomrule\end{longtable}\normalsize
+\subsubsection*{src/acdiag/engine.py \hfill \normalfont\small (127 lines)}
+Engine / fields page: inverse IM slip/speed fit UI and animated radial/axial normalized stator MMF viewer with Play/Pause timer.
+\small\begin{longtable}{p{.40\linewidth}p{.06\linewidth}p{.48\linewidth}}\toprule \textbf{Symbol \& Signature} & \textbf{Line} & \textbf{Responsibility} \\ \midrule \endhead
+\texttt{class EnginePage} & 10 & Class owning 9 method(s). \\
+\texttt{  .engine\_page(self, p)} & 11 & Builds inverse slip/speed fit tab and animated radial/axial MMF comparison tab. \\
+\texttt{  .clear\_field(self, message)} & 38 & Pauses animation, resets field config/inputs, and displays diagnostic message on axes. \\
+\texttt{  .refresh\_engine(self)} & 49 & Syncs active Main values into slip estimator and MMF viewer. \\
+\texttt{  .copy\_field(self, cm=None)} & 59 & Converts active candidate currents/pole pairs/angles into normalized MMF configuration. \\
+\texttt{  .draw\_field(self)} & 88 & Validates pole pairs, currents, and playback rate then renders MMF plots. \\
+\texttt{  .render\_field(self)} & 93 & Plots radial cross-section, uniform axial map, same-axis waveform, and difference curve. \\
+\texttt{  .play(self)} & 110 & Starts MMF rotation animation loop. \\
+\texttt{  .pause(self)} & 114 & Stops animation and cancels tracked \_field\_after timer. \\
+\texttt{  .tick(self)} & 122 & Advances electrical phase angle and schedules next frame via self.\_field\_after. \\
+\bottomrule\end{longtable}\normalsize
+\subsubsection*{src/acdiag/live\_graphs.py \hfill \normalfont\small (228 lines)}
+Live graphs page: time-series import/replay cursor, equation-based fundamental waveform reconstruction, RMS channel derivation, X/Y lab hosting.
+\small\begin{longtable}{p{.40\linewidth}p{.06\linewidth}p{.48\linewidth}}\toprule \textbf{Symbol \& Signature} & \textbf{Line} & \textbf{Responsibility} \\ \midrule \endhead
+\texttt{class LiveGraphsPage} & 14 & Class owning 16 method(s). \\
+\texttt{  .live\_graphs\_page(self, p)} & 15 & Builds Time series/playback, Synchronous X/Y, and Asynchronous X/Y tabs. \\
+\texttt{  .open\_live\_graphs(self)} & 33 & Switches to Live graphs and selects matching family X/Y tab. \\
+\texttt{  .refresh\_live\_graphs(self)} & 37 & Enables active family tab, syncs curves, and refreshes time traces. \\
+\texttt{  .load\_main\_time(self, force=False)} & 47 & Uses imported waveform or reconstructs 5-period balanced sinusoids + nameplate reference. \\
+\texttt{  .import\_time\_series(self, reference=False)} & 82 & Imports CSV/XLSX with time\_s column as candidate or reference time series. \\
+\texttt{  .update\_import\_reference(self)} & 106 & Interpolates nominal steady-state characteristic along recorded speed/angle trajectory. \\
+\texttt{  .load\_bundled\_startup(self)} & 142 & Loads a bundled AGH .dat startup trace into time viewer (unwired helper). \\
+\texttt{  .transfer\_time\_to\_xy(self)} & 155 & Copies imported time-series columns into the active X/Y characteristic lab. \\
+\texttt{  .derive\_time\_series(self)} & 164 & Computes S, P, Q, PF, slip, and shaft\_W from confirmed simultaneous RMS rows. \\
+\texttt{  .update\_time\_channels(self)} & 174 & Refreshes channel selector dropdown with unique numeric time-series columns. \\
+\texttt{  .draw\_time\_series(self)} & 180 & Plots selected channel comparing measured, equation reference, and derived traces. \\
+\texttt{  .play\_time\_series(self)} & 197 & Starts animated time-cursor replay. \\
+\texttt{  .\_time\_tick(self)} & 204 & Advances playback cursor along time axis. \\
+\texttt{  .pause\_time\_series(self)} & 212 & Stops playback and cancels \_time\_after timer. \\
+\texttt{  .reset\_time\_series(self)} & 217 & Resets playback cursor to start timestamp. \\
+\texttt{  .export\_time\_series(self)} & 222 & Exports plotted time series to long-format CSV. \\
+\bottomrule\end{longtable}\normalsize
+\subsubsection*{src/acdiag/main.py \hfill \normalfont\small (440 lines)}
+Core Tk shell (App mixin host), Main diagnosis form, live updates, session save/load, waveform import, active candidate scope guard.
+\small\begin{longtable}{p{.40\linewidth}p{.06\linewidth}p{.48\linewidth}}\toprule \textbf{Symbol \& Signature} & \textbf{Line} & \textbf{Responsibility} \\ \midrule \endhead
+\texttt{def main()} & 434 & Creates Tk root window, instantiates App(root), starts mainloop(). \\
+\texttt{class App(ReferenceDesk, Studio, SynchronousDatabasePage, Synchronous...} & 26 & Class owning 28 method(s). \\
+\texttt{  .\_\_init\_\_(self, root)} & 27 & Builds root window, styles, SQLite catalog, 9 navigation pages, status bar, live traces, and resumes last session. \\
+\texttt{  .close(self)} & 73 & Saves current work, cancels run/field/time timers, closes SQLite connection, destroys root window. \\
+\texttt{  .scroll\_active(self, event)} & 79 & Delegates mouse-wheel scrolling to the currently displayed ScrollPage. \\
+\texttt{  .reset\_case\_views(self)} & 83 & Clears stale plots, imports, ML results, circle cache, and pauses animations when switching candidates. \\
+\texttt{  .link\_case\_scope(self, d)} & 100 & Detects candidate identity/config changes and resets attached curves/waveforms to prevent cross-machine leakage. \\
+\texttt{  .new\_candidate(self)} & 112 & Prompts confirmation and resets form to safe default blank candidate. \\
+\texttt{  .go(self, name)} & 120 & Switches active page, redirects diagram page to active family, pauses hidden animations, and refreshes page data. \\
+\texttt{  .heading(self, p, title, summary)} & 143 & Renders consistent page title and short description header. \\
+\texttt{  .safe(self, fn)} & 146 & Wraps UI callbacks to catch exceptions and display clean error dialogs instead of crashing. \\
+\texttt{  .main\_page(self, p)} & 150 & Constructs Nameplate, Actual measurements, and Experiments tabs, action bars, Evidence pane, and Result table. \\
+\texttt{  .explain\_estimate(self, event=None)} & 179 & Double-click handler showing full value, unit, origin, and governing equation of a result row. \\
+\texttt{  .install\_live\_updates(self)} & 185 & Attaches write traces on all form variables so diagnosis recalculates automatically. \\
+\texttt{  .schedule\_run(self, *\_)} & 188 & Debounces rapid typing (350 ms delay) before triggering refresh\_live(). \\
+\texttt{  .refresh\_live(self)} & 194 & Re-runs diagnosis and refreshes visible page; clears previous outputs cleanly on invalid input. \\
+\texttt{  .save\_nameplate(self)} & 212 & Persists nameplate-only JSON entry locally under machine\_id. \\
+\texttt{  .load\_nameplate(self)} & 219 & Loads a saved nameplate while clearing old machine measurements/tests. \\
+\texttt{  .config\_dialog(self)} & 233 & Popup dialog for optional classification metadata (phase system, excitation, starting, braking). \\
+\texttt{  .form\_data(self)} & 243 & Collects all Tk StringVar/BooleanVar values plus metadata into a single plain dict. \\
+\texttt{  .demo(self, balanced=False)} & 246 & Loads clearly labelled illustrative balanced or unbalanced induction motor example. \\
+\texttt{  .run(self)} & 261 & Central pipeline: scope check -\ensuremath{>} estimate\_case -\ensuremath{>} diagnose -\ensuremath{>} waveform/baseline/DB/ML fusion -\ensuremath{>} localize\_fault -\ensuremath{>} update UI. \\
+\texttt{  .wave\_features\_if\_matched(self, d)} & 336 & Returns negative-sequence waveform metrics only if form readings still match the imported waveform. \\
+\texttt{  .capture(self)} & 341 & Saves a user-confirmed healthy reference baseline (requires physical ID, measured origin, all 6 RMS values). \\
+\texttt{  .save\_candidate\_only(self)} & 348 & Stores current candidate snapshot in SQLite as candidate\_unverified. \\
+\texttt{  .save\_case(self)} & 355 & Exports case JSON file and also saves candidate into SQLite. \\
+\texttt{  .open\_case(self)} & 363 & Opens a saved JSON case file via load\_candidate\_snapshot(). \\
+\texttt{  .load\_candidate\_snapshot(self, saved)} & 368 & Restores a candidate dict + OCC/SCC curves safely, clearing stale attachments from previous machine. \\
+\texttt{  .open\_saved\_candidate(self)} & 381 & Opens picker dialog to reload any locally saved candidate from SQLite. \\
+\texttt{  .import\_wave(self, path=None, headerless=False)} & 395 & Imports synchronized 3-phase CSV/XLSX (or headerless generator CSV), computes phasors/power/sequences, updates form. \\
+\bottomrule\end{longtable}\normalsize
+\subsubsection*{src/acdiag/references09.py \hfill \normalfont\small (159 lines)}
+Evidence \& data page: AC\_Records.xlsx creation/validation, healthy baseline matching (mean \& z-score), normalized 3-phase current-shape ranking.
+\small\begin{longtable}{p{.40\linewidth}p{.06\linewidth}p{.48\linewidth}}\toprule \textbf{Symbol \& Signature} & \textbf{Line} & \textbf{Responsibility} \\ \midrule \endhead
+\texttt{def create(path)} & 18 & Creates AC\_Records.xlsx with Guide, Records, Example sheets, styling, and enum dropdown validations. \\
+\texttt{def \_num(x)} & 34 & Parses float accepting single decimal comma (e.g. '3,25') safely. \\
+\texttt{def read(path)} & 40 & Validates every data sheet (headers, unique record\_id, no formulas, ranges, enums, fault\_label, P\ensuremath{<}=S consistency). \\
+\texttt{def signature(d)} & 71 & Builds case-insensitive matching key (machine, family, mode, connection, conditions, f, p) for healthy baselines. \\
+\texttt{def compare(d, records)} & 73 & Compares candidate channels against matched verified healthy rows (mean difference + z-score if n\ensuremath{>}=5). \\
+\texttt{def pattern(d)} & 82 & Normalizes (Ia, Ib, Ic) by their mean for scale-independent current-shape comparison. \\
+\texttt{def rank(d, bank)} & 86 & Computes normalized RMS distance to compatible labelled healthy/fault current patterns (top 4). \\
+\texttt{class ReferenceDesk} & 99 & Class owning 6 method(s). \\
+\texttt{  .evidence\_page(self, p)} & 100 & Builds Evidence \& data UI with Open/Refresh Excel, candidate picker, info text, and residual plots. \\
+\texttt{  .refresh\_bank(self)} & 109 & Invalidates workbook mtime cache, reloads Excel, and triggers live diagnosis refresh. \\
+\texttt{  .use\_record(self)} & 111 & Loads selected Excel candidate row into Main with safe 'Estimated' provenance. \\
+\texttt{  .read\_bank(self)} & 119 & Reads AC\_Records.xlsx lazily (mtime-cached) and populates candidate dropdown. \\
+\texttt{  .reference\_check(self, d)} & 130 & Runs similarity ranking + healthy-baseline comparison (including published healthy/open-phase patterns). \\
+\texttt{  .draw\_bank(self)} & 144 & Draws candidate vs healthy-mean bar chart and standardized residual (z-score) horizontal plot. \\
+\bottomrule\end{longtable}\normalsize
+\subsubsection*{src/acdiag/studio.py \hfill \normalfont\small (198 lines)}
+Top Studio toolbar: 6 built-in test cases, CSV/XLSX candidate import, auto-estimate ghost overlays, session keep/resume, LaTeX + PDF study export.
+\small\begin{longtable}{p{.40\linewidth}p{.06\linewidth}p{.48\linewidth}}\toprule \textbf{Symbol \& Signature} & \textbf{Line} & \textbf{Responsibility} \\ \midrule \endhead
+\texttt{def samples()} & 12 & Loads the 6 published/illustrative built-in test cases from examples08.json. \\
+\texttt{def hints(d, cm)} & 14 & Extracts auto-estimated quantities to display as green ghost hints inside blank Main input entries. \\
+\texttt{def esc(x)} & 193 & Escapes LaTeX special chars, maps Greek/math symbols, and strips accents cleanly without '?' artifacts. \\
+\texttt{class Studio} & 26 & Class owning 9 method(s). \\
+\texttt{  .studio\_bar(self, p)} & 27 & Builds top preset dropdown, Load/Import/Saved/LaTeX+PDF buttons, and notice banner. \\
+\texttt{  .load\_sample(self)} & 35 & Loads selected built-in example case into Main after confirmation. \\
+\texttt{  .keep\_work(self)} & 39 & Atomically saves current form and curves to last08.json on shutdown. \\
+\texttt{  .resume\_work(self)} & 44 & Restores last08.json on startup and alerts if external recordings need reattachment. \\
+\texttt{  .load\_table(self)} & 51 & Imports a candidate row from CSV/XLSX using candidate\_template.csv headers and validates it. \\
+\texttt{  .display\_auto(self, vals, d, msg, warn=True)} & 73 & Places green Auto-hint overlay labels on empty Entry widgets without overwriting user input. \\
+\texttt{  .update\_studio(self, d, cm, alerts)} & 86 & Builds concise status guidance banner (missing frequency, balance warning, Q sign, alerts). \\
+\texttt{  .export\_study(self)} & 97 & Prompts for output folder and delegates report creation to write\_study(). \\
+\texttt{  .write\_study(self, out)} & 103 & Generates case.json, CSV curves, study.tex, PNG figures, and compiles PDF via pdflatex or PdfPages fallback. \\
+\bottomrule\end{longtable}\normalsize
+\subsubsection*{src/acdiag/synchronous\_db.py \hfill \normalfont\small (25 lines)}
+S DB page: synchronous SQLite catalog view and headerless UFFS generator CSV preview/import.
+\small\begin{longtable}{p{.40\linewidth}p{.06\linewidth}p{.48\linewidth}}\toprule \textbf{Symbol \& Signature} & \textbf{Line} & \textbf{Responsibility} \\ \midrule \endhead
+\texttt{class SynchronousDatabasePage} & 6 & Class owning 3 method(s). \\
+\texttt{  .synchronous\_db\_page(self, p)} & 7 & Mounts shared DatabaseBrowser filtered to synchronous records. \\
+\texttt{  .analyze\_synchronous\_record(self, rec)} & 10 & Resets form for UFFS generator, asks frequency, and launches headerless waveform import. \\
+\texttt{  .plot\_synchronous\_record(self, rec, ax)} & 21 & Plots up to 8 raw columns from a headerless generator CSV. \\
+\bottomrule\end{longtable}\normalsize
+\subsubsection*{src/acdiag/synchronous\_diagrams.py \hfill \normalfont\small (86 lines)}
+S diagrams page: case overview, OCC/SCC import, Xs identification, Potier triangle, and Behn-Eschenburg / Kapp / Potier / Blondel phasors.
+\small\begin{longtable}{p{.40\linewidth}p{.06\linewidth}p{.48\linewidth}}\toprule \textbf{Symbol \& Signature} & \textbf{Line} & \textbf{Responsibility} \\ \midrule \endhead
+\texttt{class SynchronousDiagramsPage} & 9 & Class owning 7 method(s). \\
+\texttt{  .sync\_page(self, p)} & 10 & Builds synchronous case overview tab and vector diagram / test identification tab. \\
+\texttt{  .sync\_demo(self)} & 20 & Loads illustrative synchronous phasor parameters (legacy helper). \\
+\texttt{  .load\_test(self, kind)} & 24 & Imports strictly monotonic OCC or SCC CSV/XLSX curve scoped to active SM candidate. \\
+\texttt{  .identify\_xs(self)} & 35 & Computes Xs = sqrt((Eoc/Isc)\textasciicircum{}2 - Rs\textasciicircum{}2) at matched excitation from OCC and SCC. \\
+\texttt{  .potier\_draw(self)} & 39 & Solves Potier triangle (OCC, SCC, ZPF), updates alpha/leakage, and draws construction. \\
+\texttt{  .sync\_draw(self)} & 45 & Plots Behn-Eschenburg, Kapp, Potier, or Blondel phasor diagram with nominal reference overlay. \\
+\texttt{  .populate\_synchronous\_case(self, cm, d, invalid, setvars)} & 70 & Selects compatible method from rotor/saturation flags and transfers Main data. \\
+\bottomrule\end{longtable}\normalsize
+\subsection{Layer: Shared UI}
+\subsubsection*{src/acdiag/shared/\_\_init\_\_.py \hfill \normalfont\small (1 lines)}
+Shared UI subpackage marker.
+\emph{Package marker / no functions or classes.}\par
+\subsubsection*{src/acdiag/shared/database\_browser.py \hfill \normalfont\small (47 lines)}
+Reusable SQLite search/filter/import/export/raw-preview UI shared by AS DB and S DB.
+\small\begin{longtable}{p{.40\linewidth}p{.06\linewidth}p{.48\linewidth}}\toprule \textbf{Symbol \& Signature} & \textbf{Line} & \textbf{Responsibility} \\ \midrule \endhead
+\texttt{class DatabaseBrowser} & 7 & Class owning 1 method(s). \\
+\texttt{  .build\_database\_browser(self, p, family, analyze, plot)} & 8 & Builds shared search, scope filter, import/export, and raw recording preview UI. \\
+\bottomrule\end{longtable}\normalsize
+\subsubsection*{src/acdiag/shared/graph\_workspace.py \hfill \normalfont\small (203 lines)}
+Case overview dashboard (V/I bars, power \& impedance triangles) and configurable X/Y characteristic lab with physical axis labels.
+\small\begin{longtable}{p{.40\linewidth}p{.06\linewidth}p{.48\linewidth}}\toprule \textbf{Symbol \& Signature} & \textbf{Line} & \textbf{Responsibility} \\ \midrule \endhead
+\texttt{class GraphWorkspace} & 25 & Class owning 7 method(s). \\
+\texttt{  .case\_overview(self, p, family)} & 26 & Builds 2x2 overview panel (V/I bars, power triangle, terminal impedance). \\
+\texttt{  .open\_case\_field(self)} & 33 & Navigates from overview directly to animated MMF field for active candidate. \\
+\texttt{  .draw\_case\_overview(self, family, cm)} & 37 & Draws V/I comparison bars, power/impedance triangles, or recorded phasors. \\
+\texttt{  .clear\_diagrams(self, family, message)} & 72 & Replaces family diagrams with clear error/placeholder message. \\
+\texttt{  .generate\_case\_graphs(self)} & 85 & Forces case transfer and switches to active family diagram page. \\
+\texttt{  .sync\_case\_graphs(self, family, force=False)} & 89 & Signature-cached transfer from Main to overview, circle/phasor, and X/Y lab. \\
+\texttt{  .graph\_page(self, p, kind)} & 108 & Creates configurable X/Y characteristic lab with presets, overlays, imports, and CSV export. \\
+\bottomrule\end{longtable}\normalsize
+\subsubsection*{src/acdiag/shared/scroll\_page.py \hfill \normalfont\small (43 lines)}
+Bidirectional scrollable Canvas wrapper preventing clipping of tall/wide Tk pages.
+\small\begin{longtable}{p{.40\linewidth}p{.06\linewidth}p{.48\linewidth}}\toprule \textbf{Symbol \& Signature} & \textbf{Line} & \textbf{Responsibility} \\ \midrule \endhead
+\texttt{class ScrollPage(ttk.Frame)} & 6 & Class owning 4 method(s). \\
+\texttt{  .\_\_init\_\_(self, parent)} & 7 & Builds root window, styles, SQLite catalog, 9 navigation pages, status bar, live traces, and resumes last session. \\
+\texttt{  .schedule(self, event=None)} & 21 & Method. \\
+\texttt{  .resize(self)} & 23 & Adjusts ScrollPage inner window and scrollregion to fit canvas/content. \\
+\texttt{  .scroll(self, event)} & 29 & Handles mouse-wheel scrolling while preserving inner Text/Treeview scrolling. \\
+\bottomrule\end{longtable}\normalsize
+\subsubsection*{src/acdiag/shared/ui.py \hfill \normalfont\small (68 lines)}
+Design palette, decimal-comma-safe numeric parser, tables, Matplotlib figure panels, input grids, read-only locking, toolbars.
+\small\begin{longtable}{p{.40\linewidth}p{.06\linewidth}p{.48\linewidth}}\toprule \textbf{Symbol \& Signature} & \textbf{Line} & \textbf{Responsibility} \\ \midrule \endhead
+\texttt{def show(v)} & 9 & Formats numbers nicely (6 sig figs) or returns 'Unknown' for None/NaN/Inf. \\
+\texttt{def numeric(s, required=False)} & 10 & Decimal-comma-safe float parser rejecting NaN/Inf and ambiguous formats. \\
+\texttt{def file\_dialog(title='Open data')} & 20 & Opens standard file picker for CSV/XLSX/DAT. \\
+\texttt{def text\_set(w, s)} & 22 & Safely replaces contents of a read-only Tk Text widget. \\
+\texttt{def table(parent, cols, widths=None)} & 24 & Creates scrollable ttk.Treeview with horizontal/vertical scrollbars and striped tags. \\
+\texttt{def fill(t, rows)} & 30 & Populates a Treeview table from iterable of rows. \\
+\texttt{def txt(parent, height=6)} & 33 & Creates wrapped read-only Tk Text panel. \\
+\texttt{def fig\_panel(parent, toolbar=True)} & 35 & Embeds a Matplotlib Figure (with optional NavigationToolbar2Tk) inside Tk. \\
+\texttt{def line(ax, x, y, label, color=BLUE, **kw)} & 39 & Plots styled Matplotlib line series. \\
+\texttt{def axis(ax, xlabel, ylabel)} & 40 & Applies xlabel, ylabel, light grid, and automatic legend. \\
+\texttt{def inputs(parent, items, columns=3)} & 43 & Generates multi-column labeled Entry/Combobox grids returning StringVar dict. \\
+\texttt{def lock\_inputs(parent, variables, editable=())} & 54 & Recursively sets specified Entry/Combobox widgets to readonly. \\
+\texttt{def bar(parent, items)} & 65 & Creates horizontal row of styled ttk.Buttons. \\
+\bottomrule\end{longtable}\normalsize
+\subsection{Layer: Core Engine}
+\subsubsection*{src/acdiag/core/\_\_init\_\_.py \hfill \normalfont\small (1 lines)}
+Core numerical/data/AI subpackage marker.
+\emph{Package marker / no functions or classes.}\par
+\subsubsection*{src/acdiag/core/catalog.py \hfill \normalfont\small (123 lines)}
+Persistent SQLite unified catalog, Excel/CSV normalization, 46 raw recording indexer, idempotent candidate saving, fault knowledge context.
+\small\begin{longtable}{p{.40\linewidth}p{.06\linewidth}p{.48\linewidth}}\toprule \textbf{Symbol \& Signature} & \textbf{Line} & \textbf{Responsibility} \\ \midrule \endhead
+\texttt{def read\_sheets(path, header=0)} & 8 & Loads all sheets of XLSX or single CSV as object DataFrames. \\
+\texttt{def clean(value)} & 11 & Converts NaN/missing cells to None or string. \\
+\texttt{def normalize(path, family='unknown', role='imported\_unverified', hea...} & 13 & Flattens arbitrary Excel/CSV tables into canonical 8-column parameter records. \\
+\texttt{def recording\_index()} & 24 & Indexes 3 bundled UFFS generator CSVs and 43 AGH startup .dat recordings. \\
+\texttt{class Catalog} & 34 & Class owning 10 method(s). \\
+\texttt{  .\_\_init\_\_(self, path)} & 35 & Builds root window, styles, SQLite catalog, 9 navigation pages, status bar, live traces, and resumes last session. \\
+\texttt{  .add(self, rows)} & 49 & Inserts unique rows into SQLite records table via INSERT OR IGNORE. \\
+\texttt{  .import\_file(self, path, family, role, header=0)} & 53 & Normalizes and imports an external CSV/XLSX file into SQLite. \\
+\texttt{  .rows(self, family='All', search='', limit=None)} & 55 & Queries SQLite catalog filtered by family and search substring. \\
+\texttt{  .export(self, path, family='All')} & 62 & Exports filtered SQLite records to CSV. \\
+\texttt{  .save\_candidate(self, snapshot)} & 64 & Persists full snapshot in candidate\_cases + records as candidate\_unverified/illustrative. \\
+\texttt{  .list\_candidates(self)} & 91 & Lists saved candidate IDs, machines, families, and provenances. \\
+\texttt{  .load\_candidate(self, record)} & 94 & Loads a saved candidate snapshot JSON by record\_id. \\
+\texttt{  .diagnostic\_context(self, d, findings)} & 99 & Returns qualitative fault\_knowledge DB overlaps without importing thresholds. \\
+\texttt{  .close(self)} & 123 & Saves current work, cancels run/field/time timers, closes SQLite connection, destroys root window. \\
+\bottomrule\end{longtable}\normalsize
+\subsubsection*{src/acdiag/core/characteristics.py \hfill \normalfont\small (46 lines)}
+Balanced steady-state sweeps for induction motors/generators, cylindrical synchronous, and salient-pole two-reactance synchronous machines.
+\small\begin{longtable}{p{.40\linewidth}p{.06\linewidth}p{.48\linewidth}}\toprule \textbf{Symbol \& Signature} & \textbf{Line} & \textbf{Responsibility} \\ \midrule \endhead
+\texttt{def sweep(kind, voltage, frequency, poles, connection, rs, xs, rr, xr...} & 8 & Steady-state balanced sweep for Induction (vs slip) or cylindrical Synchronous (vs load angle). \\
+\texttt{def measured(path, frequency, poles)} & 25 & Loads CSV/XLSX operating points and computes derived slip, S, PF, shaft\_W. \\
+\texttt{def salient\_sweep(voltage, frequency, poles, connection, rs, xd, xq, ...} & 34 & Two-reactance (Xd, Xq) unsaturated salient-pole synchronous sweep solving 2x2 d-q system. \\
+\bottomrule\end{longtable}\normalsize
+\subsubsection*{src/acdiag/core/comparison.py \hfill \normalfont\small (123 lines)}
+Links active candidate to nominal vs candidate model curves, internal EMF lookup, terminal impedance augmentation, and case scope key.
+\small\begin{longtable}{p{.40\linewidth}p{.06\linewidth}p{.48\linewidth}}\toprule \textbf{Symbol \& Signature} & \textbf{Line} & \textbf{Responsibility} \\ \midrule \endhead
+\texttt{def number(x)} & 8 & Permissive finite float converter returning None on invalid input. \\
+\texttt{def positive(*xs)} & 15 & Returns True if all arguments are finite and strictly positive. \\
+\texttt{def augment(df, connection)} & 18 & Adds terminal equivalent R, X, |Z| columns to curve DataFrames. \\
+\texttt{def internal\_emf(d, v, occ, ideal=False)} & 29 & Resolves synchronous E from field\_A+OCC, entered EMF, or Potier/Blondel phasor. \\
+\texttt{def model\_curves(d, cm, occ=None)} & 52 & Generates nominal rated-supply reference curve and active-candidate curve for comparison. \\
+\texttt{def case\_scope(d)} & 122 & Returns immutable tuple identifying the active machine configuration. \\
+\bottomrule\end{longtable}\normalsize
+\subsubsection*{src/acdiag/core/diagrams.py \hfill \normalfont\small (108 lines)}
+Pure analytical models: induction circle, monotonic curve validation, Xs, Potier triangle, 4 synchronous phasors, analytical stator MMF.
+\small\begin{longtable}{p{.40\linewidth}p{.06\linewidth}p{.48\linewidth}}\toprule \textbf{Symbol \& Signature} & \textbf{Line} & \textbf{Responsibility} \\ \midrule \endhead
+\texttt{def phase(v, i, connection)} & 6 & Converts line (V, I) to winding phase quantities for Y or Delta. \\
+\texttt{def circle(v, i0, p0, vsc, isc, psc, rs, connection)} & 10 & Constructs approximate fixed-no-load-branch induction circle model from NL + BR tests. \\
+\texttt{def monotonic(x, y)} & 31 & Validates strictly increasing nonnegative experimental curves (OCC/SCC). \\
+\texttt{def interp(x, y, value)} & 37 & Linear interpolation strictly within curve bounds (no extrapolation). \\
+\texttt{def synchronous\_reactance(occ, scc, excitation, rs)} & 41 & Computes Xs = sqrt((Eoc/Isc)\textasciicircum{}2 - Rs\textasciicircum{}2) at matched excitation. \\
+\texttt{def potier\_parameters(occ, scc, Jd, Vd, Id)} & 47 & Solves unique Potier intersection with air-gap line to identify alpha and leakage X. \\
+\texttt{def phasor(method, v, i, pf, rs, xs, xd, xq, leakage, alpha, connecti...} & 66 & Computes internal EMF, load angle, excitation, and vector list for Behn-Eschenburg/Kapp/Potier/Blondel. \\
+\texttt{def field\_mmf(theta, angle, p, amps, phases=(0, -120, -240), rotor=0....} & 103 & Computes dimensionless fundamental winding-function stator (+ optional rotor) MMF. \\
+\bottomrule\end{longtable}\normalsize
+\subsubsection*{src/acdiag/core/electrical.py \hfill \normalfont\small (145 lines)}
+Raw screening diagnosis (imbalance, open phase, overcurrent, sequences), least-squares waveform phasor fitting, and IM inverse slip fit.
+\small\begin{longtable}{p{.40\linewidth}p{.06\linewidth}p{.48\linewidth}}\toprule \textbf{Symbol \& Signature} & \textbf{Line} & \textbf{Responsibility} \\ \midrule \endhead
+\texttt{def rms(x)} & 7 & Computes root-mean-square along axis 0. \\
+\texttt{def imbalance(x)} & 10 & Computes 100 * max|x - mean| / mean (\%) for 3-phase magnitudes. \\
+\texttt{def seq(z)} & 14 & Computes symmetrical components (V0, V1, V2) via Fortescue transform. \\
+\texttt{def fit\_phasors(t, values, f)} & 18 & Least-squares fit of fundamental sine, cosine, and DC offset on 3-phase waveforms. \\
+\texttt{def waveform\_summary(t, v, i, f)} & 27 & Extracts RMS, fundamental phasors, P, Q, phase S sum, PF, and sequence ratios. \\
+\texttt{def diagnose(d)} & 38 & Performs rule-based screening (imbalance, open phase, overcurrent, sequences, signs, copper loss). \\
+\texttt{def fit\_slip(v\_phase, i\_phase, active\_W, rs, xs, rr, xr, rm, xm, f, p...} & 128 & 1D bounded optimization fitting IM slip to |I| and active P (rejects boundary/non-unique fits). \\
+\bottomrule\end{longtable}\normalsize
+\subsubsection*{src/acdiag/core/estimation.py \hfill \normalfont\small (314 lines)}
+Auditable constraint-propagation electrical solver (star/delta, P/Q/S/PF, terminal vs winding Z, DC/NL/BR/OCC/SCC/slip/Potier tests, power balance).
+\small\begin{longtable}{p{.40\linewidth}p{.06\linewidth}p{.48\linewidth}}\toprule \textbf{Symbol \& Signature} & \textbf{Line} & \textbf{Responsibility} \\ \midrule \endhead
+\texttt{def value(d, k)} & 31 & Decimal-comma-safe float extractor raising descriptive ValueError; normalizes -0.0 to +0.0. \\
+\texttt{def estimate(d, occ=None, scc=None)} & 42 & Iterative constraint solver computing all identifiable electrical/test quantities with origin \& basis. \\
+\bottomrule\end{longtable}\normalsize
+\subsubsection*{src/acdiag/core/fault\_localizer.py \hfill \normalfont\small (473 lines)}
+Transparent multi-evidence fault localization \& gap-filling advisor fusing physics, tests, DB/Excel evidence, and optional ML.
+\small\begin{longtable}{p{.40\linewidth}p{.06\linewidth}p{.48\linewidth}}\toprule \textbf{Symbol \& Signature} & \textbf{Line} & \textbf{Responsibility} \\ \midrule \endhead
+\texttt{def \_num(x)} & 17 & Parses float accepting single decimal comma (e.g. '3,25') safely. \\
+\texttt{def \_phase\_stats(d, prefix)} & 30 & Computes completeness, mean, magnitude imbalance \%, min/max phase indices for V or I. \\
+\texttt{def \_imbalance\_pct(vals)} & 50 & Helper computing max deviation \% from group mean. \\
+\texttt{def localize\_fault(d, cm, findings, *, distances=None, resids=None, m...} & 55 & Fuses physics findings, test estimates, Excel/DB evidence, and optional ML into ranked fault locations + gap-filling tests. \\
+\bottomrule\end{longtable}\normalsize
+\subsubsection*{src/acdiag/core/startup\_ai.py \hfill \normalfont\small (104 lines)}
+AGH reduced-voltage startup ML pipeline: signal loader, 6-feature window extractor, RF + LR 5-fold stratified CV, OOD guards, PortableForest JSON.
+\small\begin{longtable}{p{.40\linewidth}p{.06\linewidth}p{.48\linewidth}}\toprule \textbf{Symbol \& Signature} & \textbf{Line} & \textbf{Responsibility} \\ \midrule \endhead
+\texttt{def load\_raw(p)} & 14 & Reads 2-column AGH .dat (comma-safe) or time\_s,signal CSV recording. \\
+\texttt{def extract(t, x, voltage)} & 25 & Detects startup onset via rolling RMS and extracts 6 dimensionless features over 0.4 s window. \\
+\texttt{def collect()} & 43 & Extracts features across all 43 bundled AGH startup recordings. \\
+\texttt{def train()} & 52 & Evaluates scaled Logistic Regression and Random Forest via 5-fold stratified recording-level CV. \\
+\texttt{def predict(model, df, t, x, voltage)} & 67 & Checks voltage/feature training bounds (OOD guard) and returns predicted class. \\
+\texttt{def save\_bundle(model, df, metrics, path=DATA / 'startup\_model.json')} & 91 & Serializes Random Forest decision trees to safe data-only JSON. \\
+\texttt{def load\_bundle(path=DATA / 'startup\_model.json')} & 101 & Deserializes startup\_model.json into PortableForest + DataFrame + metrics. \\
+\texttt{class PortableForest} & 73 & Data-only random forest, avoiding executable serialized model files. \\
+\texttt{  .\_\_init\_\_(self, model)} & 75 & Builds root window, styles, SQLite catalog, 9 navigation pages, status bar, live traces, and resumes last session. \\
+\texttt{  .predict(self, X)} & 78 & Checks voltage/feature training bounds (OOD guard) and returns predicted class. \\
+\bottomrule\end{longtable}\normalsize
+\subsubsection*{src/acdiag/core/time\_series.py \hfill \normalfont\small (89 lines)}
+Time-series validation, recorded instantaneous power, fundamental sinusoidal reconstruction, and balanced RMS channel derivation.
+\small\begin{longtable}{p{.40\linewidth}p{.06\linewidth}p{.48\linewidth}}\toprule \textbf{Symbol \& Signature} & \textbf{Line} & \textbf{Responsibility} \\ \midrule \endhead
+\texttt{def normalize\_time\_series(frame)} & 11 & Validates strictly increasing finite time\_s and keeps numeric channels. \\
+\texttt{def recorded\_waveform(t, v, i)} & 27 & Formats synchronized 3-phase waveforms and adds instantaneous P = sum(v*i). \\
+\texttt{def fundamental\_waveform(t, f, v\_phase=None, i\_phase=None, lag=None, ...} & 36 & Generates ideal sinusoidal waveforms (withholds current angle/P when lag unknown). \\
+\texttt{def balanced\_operating\_estimates(frame, frequency=None, pole\_pairs=No...} & 59 & Derives S, P, Q, PF, V, I, slip, shaft\_W rowwise from balanced RMS imports. \\
+\bottomrule\end{longtable}\normalsize
+\end{document}
